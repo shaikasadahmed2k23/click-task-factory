@@ -1,0 +1,19 @@
+{
+ "p2p_total": 2434,
+ "p2p_bad": 0,
+ "f2p_total": 10,
+ "f2p_passed": 0,
+ "f2p_failed": [
+  "tests/test_feature_help_groups.py::test_attribute_and_default",
+  "tests/test_feature_help_groups.py::test_decorator_forwards_and_basic_output",
+  "tests/test_feature_help_groups.py::test_each_section_aligns_own_columns",
+  "tests/test_feature_help_groups.py::test_empty_string_is_ungrouped_and_names_case_sensitive",
+  "tests/test_feature_help_groups.py::test_group_order_is_first_appearance_and_inner_order_kept",
+  "tests/test_feature_help_groups.py::test_group_sections_before_commands_and_arguments_unchanged",
+  "tests/test_feature_help_groups.py::test_group_title_verbatim",
+  "tests/test_feature_help_groups.py::test_hidden_options_excluded_and_empty_group_omitted",
+  "tests/test_feature_help_groups.py::test_info_dict_and_parsing_unaffected",
+  "tests/test_feature_help_groups.py::test_options_section_omitted_when_no_ungrouped_records"
+ ],
+ "p2p_bad_sample": {}
+}

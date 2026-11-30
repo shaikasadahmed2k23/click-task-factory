@@ -1,0 +1,58 @@
+[
+  {
+    "desc": "stmt AnnAssign -> pass",
+    "file": "src/click/core.py",
+    "id": "m001",
+    "line": 1299,
+    "killed": true,
+    "killed_by": "tests/test_feature_help_groups.py::test_decorator_forwards_and_basic_output"
+  },
+  {
+    "desc": "boolop Or->And",
+    "file": "src/click/core.py",
+    "id": "m002",
+    "line": 1302,
+    "killed": true,
+    "killed_by": "tests/test_feature_help_groups.py::test_group_sections_before_commands_and_arguments_unchanged"
+  },
+  {
+    "desc": "cmp Is->IsNot",
+    "file": "src/click/core.py",
+    "id": "m003",
+    "line": 1302,
+    "killed": true,
+    "killed_by": "tests/test_feature_help_groups.py::test_decorator_forwards_and_basic_output"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m004",
+    "line": 1305,
+    "killed": true,
+    "killed_by": "tests/test_feature_help_groups.py::test_decorator_forwards_and_basic_output"
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/core.py",
+    "id": "m005",
+    "line": 1307,
+    "killed": true,
+    "killed_by": "tests/test_feature_help_groups.py::test_decorator_forwards_and_basic_output"
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/core.py",
+    "id": "m006",
+    "line": 1317,
+    "killed": true,
+    "killed_by": "tests/test_feature_help_groups.py::test_decorator_forwards_and_basic_output"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m007",
+    "line": 3042,
+    "killed": true,
+    "killed_by": "tests/test_feature_help_groups.py::test_attribute_and_default"
+  }
+]

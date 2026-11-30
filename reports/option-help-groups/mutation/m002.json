@@ -1,0 +1,9 @@
+{
+ "tests/test_feature_help_groups.py::test_attribute_and_default": "passed",
+ "tests/test_feature_help_groups.py::test_decorator_forwards_and_basic_output": "passed",
+ "tests/test_feature_help_groups.py::test_each_section_aligns_own_columns": "passed",
+ "tests/test_feature_help_groups.py::test_empty_string_is_ungrouped_and_names_case_sensitive": "passed",
+ "tests/test_feature_help_groups.py::test_group_order_is_first_appearance_and_inner_order_kept": "passed",
+ "tests/test_feature_help_groups.py::test_group_title_verbatim": "passed",
+ "tests/test_feature_help_groups.py::test_hidden_options_excluded_and_empty_group_omitted": "failed"
+}

@@ -1,0 +1,4 @@
+{
+ "tests/test_feature_help_groups.py::test_attribute_and_default": "passed",
+ "tests/test_feature_help_groups.py::test_decorator_forwards_and_basic_output": "failed"
+}

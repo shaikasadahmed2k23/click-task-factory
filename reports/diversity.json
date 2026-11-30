@@ -1,0 +1,198 @@
+{
+  "categories": {
+    "choice-allow-prefix": "type_behaviour_change",
+    "duration-param-type": "new_param_type",
+    "group-command-aliases": "command_dispatch",
+    "option-conflicts-with": "param_interaction",
+    "option-help-groups": "help_rendering"
+  },
+  "max_jaccard": 0.4,
+  "ok": true,
+  "pairs": [
+    {
+      "a": "group-command-aliases",
+      "b": "option-conflicts-with",
+      "jaccard": 0.111,
+      "shared": [
+        [
+          "src/click/core.py",
+          "Command"
+        ]
+      ]
+    },
+    {
+      "a": "group-command-aliases",
+      "b": "choice-allow-prefix",
+      "jaccard": 0.0,
+      "shared": []
+    },
+    {
+      "a": "group-command-aliases",
+      "b": "duration-param-type",
+      "jaccard": 0.0,
+      "shared": []
+    },
+    {
+      "a": "group-command-aliases",
+      "b": "option-help-groups",
+      "jaccard": 0.125,
+      "shared": [
+        [
+          "src/click/core.py",
+          "Command"
+        ]
+      ]
+    },
+    {
+      "a": "option-conflicts-with",
+      "b": "choice-allow-prefix",
+      "jaccard": 0.0,
+      "shared": []
+    },
+    {
+      "a": "option-conflicts-with",
+      "b": "duration-param-type",
+      "jaccard": 0.0,
+      "shared": []
+    },
+    {
+      "a": "option-conflicts-with",
+      "b": "option-help-groups",
+      "jaccard": 0.4,
+      "shared": [
+        [
+          "src/click/core.py",
+          "Command"
+        ],
+        [
+          "src/click/core.py",
+          "Option.__init__"
+        ]
+      ]
+    },
+    {
+      "a": "choice-allow-prefix",
+      "b": "duration-param-type",
+      "jaccard": 0.0,
+      "shared": []
+    },
+    {
+      "a": "choice-allow-prefix",
+      "b": "option-help-groups",
+      "jaccard": 0.0,
+      "shared": []
+    },
+    {
+      "a": "duration-param-type",
+      "b": "option-help-groups",
+      "jaccard": 0.0,
+      "shared": []
+    }
+  ],
+  "threshold": 0.5,
+  "touched": {
+    "choice-allow-prefix": [
+      [
+        "src/click/types.py",
+        "Choice"
+      ],
+      [
+        "src/click/types.py",
+        "Choice.__init__"
+      ],
+      [
+        "src/click/types.py",
+        "Choice.convert"
+      ]
+    ],
+    "duration-param-type": [
+      [
+        "src/click/__init__.py",
+        "<module>"
+      ],
+      [
+        "src/click/types.py",
+        "<module>"
+      ],
+      [
+        "src/click/types.py",
+        "Duration"
+      ],
+      [
+        "src/click/types.py",
+        "Duration.__init__"
+      ],
+      [
+        "src/click/types.py",
+        "Duration.__repr__"
+      ],
+      [
+        "src/click/types.py",
+        "Duration._parse"
+      ],
+      [
+        "src/click/types.py",
+        "Duration.convert"
+      ]
+    ],
+    "group-command-aliases": [
+      [
+        "src/click/core.py",
+        "Command"
+      ],
+      [
+        "src/click/core.py",
+        "Command.__init__"
+      ],
+      [
+        "src/click/core.py",
+        "Group.add_command"
+      ],
+      [
+        "src/click/core.py",
+        "Group.format_commands"
+      ],
+      [
+        "src/click/core.py",
+        "Group.get_command"
+      ],
+      [
+        "src/click/core.py",
+        "Group.resolve_command"
+      ]
+    ],
+    "option-conflicts-with": [
+      [
+        "src/click/core.py",
+        "Command"
+      ],
+      [
+        "src/click/core.py",
+        "Command._check_conflicts"
+      ],
+      [
+        "src/click/core.py",
+        "Command.parse_args"
+      ],
+      [
+        "src/click/core.py",
+        "Option.__init__"
+      ]
+    ],
+    "option-help-groups": [
+      [
+        "src/click/core.py",
+        "Command"
+      ],
+      [
+        "src/click/core.py",
+        "Command.format_options"
+      ],
+      [
+        "src/click/core.py",
+        "Option.__init__"
+      ]
+    ]
+  },
+  "unique_categories": true
+}

@@ -1,0 +1,7 @@
+m001 KILLED   src/click/core.py:1299 stmt AnnAssign -> pass
+m002 KILLED   src/click/core.py:1302 boolop Or->And
+m003 KILLED   src/click/core.py:1302 cmp Is->IsNot
+m004 KILLED   src/click/core.py:1305 stmt Assign -> pass
+m005 KILLED   src/click/core.py:1307 stmt Expr -> pass
+m006 KILLED   src/click/core.py:1317 stmt Expr -> pass
+m007 KILLED   src/click/core.py:3042 stmt Assign -> pass

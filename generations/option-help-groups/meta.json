@@ -1,0 +1,21 @@
+{
+  "attempts": 1,
+  "attempts_so_far": 1,
+  "backend": "claude-code",
+  "category": "help_rendering",
+  "cost_usd": 0.2898911,
+  "generator": "claude-code (headless `claude -p`)",
+  "identifiers": [
+    "help_group"
+  ],
+  "models_used": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "num_turns": 19,
+  "slug": "help_groups",
+  "task_id": "option-help-groups",
+  "title": "Option help_group (grouped option sections in --help)",
+  "total_cost_usd": 0.2899,
+  "total_turns": 19
+}
