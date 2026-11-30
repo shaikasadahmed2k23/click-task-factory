@@ -1,0 +1,25 @@
+m001 KILLED   src/click/core.py:1082 stmt Assign -> pass
+m002 KILLED   src/click/core.py:1086 boolop Or->And
+m003 KILLED   src/click/core.py:1086 stmt AnnAssign -> pass
+m004 KILLED   src/click/core.py:1822 cmp Eq->NotEq
+m005 KILLED   src/click/core.py:1824 boolop Or->And
+m006 KILLED   src/click/core.py:1824 cmp Eq->NotEq
+m007 KILLED   src/click/core.py:1824 cmp In->NotIn
+m008 KILLED   src/click/core.py:1825 stmt Raise -> pass
+m009 KILLED   src/click/core.py:1982 stmt Assign -> pass
+m010 KILLED   src/click/core.py:1984 cmp IsNot->Is
+m011 KILLED   src/click/core.py:1985 stmt Return -> pass
+m012 KILLED   src/click/core.py:1988 cmp In->NotIn
+m013 KILLED   src/click/core.py:1989 stmt Return -> pass
+m014 SURVIVED src/click/core.py:1991 stmt Return -> pass
+m015 KILLED   src/click/core.py:2019 cmp NotEq->Eq
+m016 KILLED   src/click/core.py:2019 stmt Assign -> pass
+m017 KILLED   src/click/core.py:2021 stmt Assign -> pass
+m018 KILLED   src/click/core.py:2023 stmt Assign -> pass
+m019 KILLED   src/click/core.py:2025 stmt Expr -> pass
+m020 KILLED   src/click/core.py:2034 stmt Expr -> pass
+m021 SURVIVED src/click/core.py:2148 boolop And->Or
+m022 KILLED   src/click/core.py:2148 cmp IsNot->Is
+m023 KILLED   src/click/core.py:2148 cmp NotIn->In
+m024 KILLED   src/click/core.py:2150 cmp Is->IsNot
+m025 KILLED   src/click/core.py:2151 stmt Assign -> pass

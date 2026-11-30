@@ -1,0 +1,12 @@
+[
+  "tests/test_feature_command_aliases.py::test_add_command_allowed_cases",
+  "tests/test_feature_command_aliases.py::test_add_command_conflicts_and_messages",
+  "tests/test_feature_command_aliases.py::test_aliases_attribute_normalisation",
+  "tests/test_feature_command_aliases.py::test_canonical_name_in_context_and_resolve",
+  "tests/test_feature_command_aliases.py::test_chain_mode_aliases",
+  "tests/test_feature_command_aliases.py::test_decorators_forward_aliases",
+  "tests/test_feature_command_aliases.py::test_get_command_and_name_wins_over_alias",
+  "tests/test_feature_command_aliases.py::test_group_command_decorator_checks_conflicts",
+  "tests/test_feature_command_aliases.py::test_help_shows_aliases",
+  "tests/test_feature_command_aliases.py::test_invoke_via_alias_and_name"
+]

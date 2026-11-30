@@ -1,0 +1,7 @@
+{
+ "tests/test_feature_command_aliases.py::test_aliases_attribute_normalisation": "passed",
+ "tests/test_feature_command_aliases.py::test_canonical_name_in_context_and_resolve": "failed",
+ "tests/test_feature_command_aliases.py::test_decorators_forward_aliases": "passed",
+ "tests/test_feature_command_aliases.py::test_get_command_and_name_wins_over_alias": "passed",
+ "tests/test_feature_command_aliases.py::test_invoke_via_alias_and_name": "passed"
+}

@@ -1,0 +1,10 @@
+{
+ "tests/test_feature_command_aliases.py::test_add_command_conflicts_and_messages": "failed",
+ "tests/test_feature_command_aliases.py::test_aliases_attribute_normalisation": "passed",
+ "tests/test_feature_command_aliases.py::test_canonical_name_in_context_and_resolve": "passed",
+ "tests/test_feature_command_aliases.py::test_chain_mode_aliases": "passed",
+ "tests/test_feature_command_aliases.py::test_decorators_forward_aliases": "passed",
+ "tests/test_feature_command_aliases.py::test_get_command_and_name_wins_over_alias": "passed",
+ "tests/test_feature_command_aliases.py::test_help_shows_aliases": "passed",
+ "tests/test_feature_command_aliases.py::test_invoke_via_alias_and_name": "passed"
+}

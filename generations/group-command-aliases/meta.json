@@ -1,0 +1,17 @@
+{
+  "backend": "claude-code",
+  "category": "command_dispatch",
+  "cost_usd": 0.5028533000000001,
+  "generator": "claude-code (headless `claude -p`)",
+  "identifiers": [
+    "aliases"
+  ],
+  "models_used": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "num_turns": 22,
+  "slug": "command_aliases",
+  "task_id": "group-command-aliases",
+  "title": "Group command aliases"
+}

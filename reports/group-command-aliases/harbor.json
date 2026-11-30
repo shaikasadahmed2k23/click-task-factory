@@ -1,0 +1,24 @@
+{
+  "nop": {
+    "exit_code": 0,
+    "expected": 0.0,
+    "ok": true,
+    "rewards": [
+      {
+        "file": "2026-11-30__21-57-05\\group-command-aliases__TXfRCCN\\verifier\\reward.txt",
+        "reward": 0.0
+      }
+    ]
+  },
+  "oracle": {
+    "exit_code": 0,
+    "expected": 1.0,
+    "ok": true,
+    "rewards": [
+      {
+        "file": "2026-11-30__21-58-56\\group-command-aliases__2cD6GWG\\verifier\\reward.txt",
+        "reward": 1.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m001",
+    "line": 1082,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "boolop Or->And",
+    "file": "src/click/core.py",
+    "id": "m002",
+    "line": 1086,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "stmt AnnAssign -> pass",
+    "file": "src/click/core.py",
+    "id": "m003",
+    "line": 1086,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "cmp Eq->NotEq",
+    "file": "src/click/core.py",
+    "id": "m004",
+    "line": 1822,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "boolop Or->And",
+    "file": "src/click/core.py",
+    "id": "m005",
+    "line": 1824,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "cmp Eq->NotEq",
+    "file": "src/click/core.py",
+    "id": "m006",
+    "line": 1824,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "cmp In->NotIn",
+    "file": "src/click/core.py",
+    "id": "m007",
+    "line": 1824,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "stmt Raise -> pass",
+    "file": "src/click/core.py",
+    "id": "m008",
+    "line": 1825,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m009",
+    "line": 1982,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "cmp IsNot->Is",
+    "file": "src/click/core.py",
+    "id": "m010",
+    "line": 1984,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "stmt Return -> pass",
+    "file": "src/click/core.py",
+    "id": "m011",
+    "line": 1985,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "cmp In->NotIn",
+    "file": "src/click/core.py",
+    "id": "m012",
+    "line": 1988,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "stmt Return -> pass",
+    "file": "src/click/core.py",
+    "id": "m013",
+    "line": 1989,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "stmt Return -> pass",
+    "file": "src/click/core.py",
+    "id": "m014",
+    "line": 1991,
+    "killed": false,
+    "killed_by": null
+  },
+  {
+    "desc": "cmp NotEq->Eq",
+    "file": "src/click/core.py",
+    "id": "m015",
+    "line": 2019,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m016",
+    "line": 2019,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m017",
+    "line": 2021,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m018",
+    "line": 2023,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/core.py",
+    "id": "m019",
+    "line": 2025,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/core.py",
+    "id": "m020",
+    "line": 2034,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "boolop And->Or",
+    "file": "src/click/core.py",
+    "id": "m021",
+    "line": 2148,
+    "killed": false,
+    "killed_by": null
+  },
+  {
+    "desc": "cmp IsNot->Is",
+    "file": "src/click/core.py",
+    "id": "m022",
+    "line": 2148,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "cmp NotIn->In",
+    "file": "src/click/core.py",
+    "id": "m023",
+    "line": 2148,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "cmp Is->IsNot",
+    "file": "src/click/core.py",
+    "id": "m024",
+    "line": 2150,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m025",
+    "line": 2151,
+    "killed": true,
+    "killed_by": "tests/test_feature_command_aliases.py::test_add_command_allowed_cases"
+  }
+]

@@ -1,0 +1,4 @@
+{
+ "tests/test_feature_command_aliases.py::test_aliases_attribute_normalisation": "passed",
+ "tests/test_feature_command_aliases.py::test_invoke_via_alias_and_name": "failed"
+}
