@@ -1,0 +1,155 @@
+[
+  {
+    "anchors": [
+      {
+        "file": "src/click/core.py",
+        "symbol": "Command.__init__"
+      },
+      {
+        "file": "src/click/core.py",
+        "symbol": "Group.add_command"
+      },
+      {
+        "file": "src/click/core.py",
+        "symbol": "Group.get_command"
+      },
+      {
+        "file": "src/click/core.py",
+        "symbol": "Group.resolve_command"
+      },
+      {
+        "file": "src/click/core.py",
+        "symbol": "Group.format_commands"
+      }
+    ],
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "category": "command_dispatch",
+    "identifiers": [
+      "aliases"
+    ],
+    "slug": "command_aliases",
+    "spec": "Add command aliases to click.\n\nAPI\n- `Command.__init__` gets a new keyword argument `aliases=None`. It is stored as the public\n  attribute `Command.aliases`, always a `tuple` of `str` (`None` -> `()`). Any iterable of strings\n  is accepted and stored in the order given; a single `str` is treated as a one-element sequence.\n  Subclasses of Command (Group, ...) inherit it. `@click.command(...)` / `@click.group(...)` and\n  `@group.command(...)` / `@group.group(...)` forward it, so `@group.command(\"list\", aliases=[\"ls\", \"l\"])`\n  works with no extra code in the decorators.\n- `Group.get_command(ctx, name)` returns the command registered under `name`, or, if no command is\n  registered under that name, the command that lists `name` in its `aliases`. A real command name\n  always wins over an alias.\n- `Group.resolve_command` returns the CANONICAL name as its first tuple element: the name under\n  which the command is registered in `Group.commands` (the key), not the alias the user typed. So\n  `ctx.invoked_subcommand`, the sub-context's `info_name` and `command_path` use the canonical name.\n  If the command is not found, behaviour is unchanged.\n- `Group.list_commands` is unchanged (aliases are NOT listed, so shell completion and\n  `to_info_dict()` are unchanged -- never add keys to any `to_info_dict`).\n- Chain mode (`chain=True`): aliases resolve exactly like names; each token is resolved independently.\n\nHelp\n- In a Group's \"Commands\" section a command with aliases is shown as `name (alias1, alias2)`, aliases\n  in the order given, e.g. `list (ls, l)`. Aliases equal to the command's registered name are omitted\n  from this display. Commands without aliases are rendered exactly as before. Hidden commands stay\n  hidden (they are not shown, with or without aliases). Help text, ordering and column alignment\n  logic are otherwise unchanged (the label is just longer).\n\nCollisions\n- `Group.add_command(cmd, name=None)` raises `ValueError` if the name it registers `cmd` under, or any of\n  `cmd.aliases`, is already used as the registered NAME or as an ALIAS of a DIFFERENT registered\n  command (different key in `Group.commands`). Aliases that equal the name being registered, and\n  duplicates inside one command's own aliases, are not conflicts. Message format (exact):\n  `\"Command {new_name!r} conflicts with command {existing_name!r}: {token!r} is already in use.\"`\n  where `new_name` is the name being registered, `existing_name` the registered name (key) of the other\n  command and `token` the colliding string. Check the new command's name first, then its aliases in\n  order; the first collision is reported. On error the group is left unchanged.\n- Re-registering the SAME name (`add_command(other_cmd, \"list\")` when \"list\" exists) still simply\n  overwrites, as before; the replaced command's aliases stop working. The conflict check ignores the\n  entry being replaced.\n- Registering `Group.command(...)`/`group(...)` goes through `add_command`, so it gets the same check.\n\nNot in scope: aliases on CommandCollection sources need no special handling beyond what falls out of\ncalling each source's `get_command`; no changes to `Context`, parser, or `to_info_dict`.\n",
+    "task_id": "group-command-aliases",
+    "title": "Group command aliases"
+  },
+  {
+    "anchors": [
+      {
+        "file": "src/click/core.py",
+        "symbol": "Option.__init__"
+      },
+      {
+        "file": "src/click/core.py",
+        "symbol": "Command.parse_args"
+      },
+      {
+        "file": "src/click/core.py",
+        "symbol": "Option.get_error_hint"
+      },
+      {
+        "file": "src/click/core.py",
+        "symbol": "Context.get_parameter_source"
+      }
+    ],
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "category": "param_interaction",
+    "identifiers": [
+      "conflicts_with"
+    ],
+    "slug": "conflicts_with",
+    "spec": "Add mutually-exclusive parameter support to click options.\n\nAPI\n- `Option.__init__` gets a new keyword argument `conflicts_with=None`. It accepts a single parameter\n  name (`str`) or an iterable of parameter names, and is stored as the public attribute\n  `Option.conflicts_with`, always a `tuple` of `str` in the order given (`None` -> `()`; a single `str`\n  becomes a one-element tuple). Names are PARAMETER NAMES as in `Parameter.name` / `ctx.params`\n  (e.g. `\"yaml\"`, not `\"--yaml\"`). `@click.option(..., conflicts_with=...)` forwards it.\n\nBehaviour\n- A parameter counts as \"explicitly given\" if `ctx.get_parameter_source(name)` is\n  `ParameterSource.COMMANDLINE` or `ParameterSource.ENVIRONMENT`. Values coming from defaults\n  (`DEFAULT`), `default_map` (`DEFAULT_MAP`) or prompts do NOT count.\n- The check runs in `Command.parse_args` (so it also applies to groups and to subcommands), AFTER all\n  parameters have been processed, i.e. after the existing loop calling `handle_parse_result`, and is\n  skipped completely when `ctx.resilient_parsing` is true (also the unknown-name validation below).\n- Procedure: iterate over `self.get_params(ctx)` in declaration order. For each `Option` that has a\n  non-empty `conflicts_with`:\n  1. Validate every name in its `conflicts_with` against the names of `self.get_params(ctx)`; the\n     first unknown name raises `ValueError(f\"Option {param.name!r} lists unknown parameter {name!r} in conflicts_with.\")`\n     (this happens even if the option was not given on the command line). A name equal to the\n     option's own name is ignored.\n  2. If the option itself is explicitly given, then for each remaining name in the order of the tuple:\n     if that parameter is also explicitly given, raise `click.UsageError` (exit code 2, shown as\n     the usual \"Error: ...\" with the command's usage) with message\n     `\"{a} cannot be used together with {b}.\"` where `a` is `option.get_error_hint(ctx)` of the\n     declaring option and `b` is `get_error_hint(ctx)` of the named parameter, e.g.\n     `'--json' cannot be used together with '--yaml'.` The first conflict found stops the check.\n- It is enough to declare `conflicts_with` on ONE of the two options; declaring it on both is fine.\n  (If both declare it, the option that comes first in declaration order is reported as `a`.)\n- When no conflict applies, behaviour is unchanged. The error is raised once, after processing, so\n  e.g. a missing required option error still takes precedence (it is raised earlier).\n- `to_info_dict()` is NOT changed (never add keys to any to_info_dict) and the help output is unchanged.\n",
+    "task_id": "option-conflicts-with",
+    "title": "Option conflicts_with (mutually exclusive parameters)"
+  },
+  {
+    "anchors": [
+      {
+        "file": "src/click/types.py",
+        "symbol": "Choice.__init__"
+      },
+      {
+        "file": "src/click/types.py",
+        "symbol": "Choice.normalize_choice"
+      },
+      {
+        "file": "src/click/types.py",
+        "symbol": "Choice.convert"
+      },
+      {
+        "file": "src/click/types.py",
+        "symbol": "Choice.get_invalid_choice_message"
+      }
+    ],
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "category": "type_behaviour_change",
+    "identifiers": [
+      "allow_prefix"
+    ],
+    "slug": "choice_allow_prefix",
+    "spec": "Add optional unique-prefix matching to `click.Choice`.\n\nAPI\n- `Choice.__init__(choices, case_sensitive=True, allow_prefix=False)`; the new keyword is stored as\n  the public attribute `Choice.allow_prefix` (a `bool`).\n- Default `False` leaves everything unchanged.\n\nBehaviour when `allow_prefix=True` (in `Choice.convert`)\n- Matching works on NORMALIZED values (`normalize_choice`: token_normalize_func, casefolding when\n  `case_sensitive=False`, enum member NAMES for enum choices), exactly as the existing exact match.\n- An exact match of the normalized input against a normalized choice ALWAYS wins, even if it is\n  also a prefix of other choices (`\"start\"` with choices `start`, `starting` -> `start`).\n- Otherwise, if the normalized input is non-empty and is a prefix (`str.startswith`) of exactly one\n  normalized choice, that choice's ORIGINAL value (the object passed in `choices`, e.g. the enum\n  member) is returned.\n- If it is a prefix of two or more normalized choices, conversion fails via `self.fail(...)`\n  with the message (exact)\n  `\"{value!r} is ambiguous, could be: {candidates}.\"` where `value` is the ORIGINAL input value as\n  given, and `candidates` is the matching NORMALIZED choice values, each `repr()`ed, joined with\n  `\", \"`, in the order of `choices`. Example: `'st' is ambiguous, could be: 'stage', 'start'.`\n- If it is a prefix of none (or the input is the empty string, which never matches by prefix) the\n  existing \"is not one of ...\" failure is raised unchanged.\n- Case handling: with `case_sensitive=False` the comparison is casefolded on both sides; with\n  `case_sensitive=True` prefix matching is case sensitive.\n- Do NOT change `to_info_dict()` (never add keys to any to_info_dict), `shell_complete`, `get_metavar`,\n  `get_missing_message` or `get_invalid_choice_message`.\n",
+    "task_id": "choice-allow-prefix",
+    "title": "Choice allow_prefix (unique-prefix matching)"
+  },
+  {
+    "anchors": [
+      {
+        "end_lineno": 590,
+        "file": "src/click/types.py",
+        "lineno": 522,
+        "symbol": "DateTime"
+      },
+      {
+        "end_lineno": 741,
+        "file": "src/click/types.py",
+        "lineno": 736,
+        "symbol": "IntParamType"
+      }
+    ],
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "category": "new_param_type",
+    "identifiers": [
+      "Duration"
+    ],
+    "slug": "duration_type",
+    "spec": "Add a new parameter type `click.Duration(min=None, max=None)` that converts to `datetime.timedelta`.\n\nAPI\n- New class `Duration(ParamType)` in `click/types.py`, exported as `click.Duration` (add it to\n  `click/__init__.py`). `Duration.name == \"duration\"` (so an option's metavar is `DURATION`).\n  `__init__(self, min=None, max=None)` stores `self.min` / `self.max` (each a `datetime.timedelta` or `None`).\n- Works anywhere a type works, e.g. `@click.option(\"--timeout\", type=click.Duration(), default=\"30s\")`\n  (a string default is converted like any other value).\n\nConversion (`convert(value, param, ctx)`)\n- A `datetime.timedelta` instance is returned unchanged (but the bounds below still apply to it).\n- Otherwise `value` is converted with `str(value)` and `.strip()`; grammar (case-insensitive):\n  * A string consisting only of a non-negative decimal number (`\\d+` or `\\d+\\.\\d+`) is a number of\n    SECONDS: `\"90\"` -> 90 s, `\"1.5\"` -> 1.5 s, `\"0\"` -> 0.\n  * Otherwise it is one or more `<number><unit>` components, `<number>` as above, optionally separated by\n    whitespace both between number and unit and between components: `\"1h30m\"`, `\"1h 30m\"`, `\"1 h 30 m\"`,\n    `\"1.5h\"`, `\"2W\"`. Units: `w` weeks, `d` days, `h` hours, `m` minutes, `s` seconds, `ms` milliseconds.\n    (`m` is minutes, `ms` milliseconds; `\"5ms\"` is 5 milliseconds.) Components may be in any order but\n    each unit may occur AT MOST once (`\"1h 2h\"` is invalid). The result is the sum of all components,\n    each converted with `datetime.timedelta(**{unit_keyword: float(number)})`.\n  * Everything else is invalid: the empty / whitespace-only string, negative numbers (`\"-5s\"`), signs,\n    a bare number mixed with units (`\"1h30\"`), unknown units (`\"5x\"`), missing number (`\"h\"`),\n    leading or trailing dots (`\".5h\"`, `\"1.h\"`), commas, etc.\n- Invalid input fails via `self.fail(...)` with the exact message `\"{value!r} is not a valid duration.\"`\n  where `value` is the original input value.\n- Bounds (inclusive) are checked after parsing, `min` first:\n  `\"{value!r} is shorter than the minimum duration {min}.\"` if `result < min`, and\n  `\"{value!r} is longer than the maximum duration {max}.\"` if `result > max`, where `{min}`/`{max}` is\n  `str()` of the bound timedelta (e.g. `0:01:00`, `1 day, 0:00:00`) and `value` is the original input.\n  A value equal to a bound is accepted.\n- Failures are the usual `BadParameter` errors (exit code 2 with \"Invalid value for '--timeout': ...\").\n- `to_info_dict()` of the type is the inherited default (do not add anything else); no changes to\n  other types or to `convert_type`.\n",
+    "task_id": "duration-param-type",
+    "title": "click.Duration parameter type"
+  },
+  {
+    "anchors": [
+      {
+        "file": "src/click/core.py",
+        "symbol": "Option.__init__"
+      },
+      {
+        "file": "src/click/core.py",
+        "symbol": "Command.format_options"
+      },
+      {
+        "file": "src/click/core.py",
+        "symbol": "Command.format_arguments"
+      },
+      {
+        "file": "src/click/core.py",
+        "symbol": "Group.format_options"
+      },
+      {
+        "file": "src/click/core.py",
+        "symbol": "Command.format_help"
+      },
+      {
+        "file": "src/click/core.py",
+        "symbol": "Option.get_help_record"
+      }
+    ],
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "category": "help_rendering",
+    "identifiers": [
+      "help_group"
+    ],
+    "slug": "help_groups",
+    "spec": "Add grouped option sections to the generated `--help` output.\n\nAPI\n- `Option.__init__` gets a new keyword argument `help_group=None`, stored as the public attribute\n  `Option.help_group` (`str | None`). `@click.option(..., help_group=\"Network\")` forwards it.\n  `Argument` is unchanged.\n\nBehaviour (in `Command.format_options`)\n- Options whose `help_group` is `None` or the empty string `\"\"` are \"ungrouped\" and stay in the\n  existing \"Options\" section exactly as before (including the `--help` option, which is always\n  ungrouped; if there are no ungrouped options with help records the \"Options\" section is omitted as\n  before).\n- Every distinct non-empty `help_group` string gets its OWN section whose title is exactly the group\n  name (verbatim: no title-casing, no trailing colon), rendered like the \"Options\" section\n  (`formatter.section(name)` + `formatter.write_dl(rows)`; each section aligns its own columns).\n- Sections for groups appear AFTER the \"Options\" section, in order of FIRST appearance of the\n  group among `self.get_params(ctx)` (declaration order), and options inside a group keep their\n  declaration order. Group names are compared exactly (case-sensitive).\n- Hidden options (`hidden=True`, i.e. `get_help_record` returns `None`) are excluded everywhere; a\n  group whose options are all hidden is not shown at all (no empty section).\n- For a `Group`, `Group.format_options` still calls `Command.format_options` first and then writes the\n  \"Commands\" section, so all option sections come BEFORE \"Commands\". The other parts of the help\n  (usage, help text, \"Positional arguments\", epilog) are unchanged.\n- No change to behaviour of the parser, `to_info_dict()` (never add keys to any to_info_dict), shell\n  completion or anything else. Options without `help_group` render byte-for-byte as before.\n",
+    "task_id": "option-help-groups",
+    "title": "Option help_group (grouped option sections in --help)"
+  }
+]

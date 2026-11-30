@@ -1,0 +1,9 @@
+{
+ "tests/test_feature_conflicts_with.py::test_attribute_normalization": "passed",
+ "tests/test_feature_conflicts_with.py::test_declared_on_other_side_and_both": "passed",
+ "tests/test_feature_conflicts_with.py::test_decorator_and_conflict_message": "passed",
+ "tests/test_feature_conflicts_with.py::test_defaults_default_map_not_explicit_env_is": "passed",
+ "tests/test_feature_conflicts_with.py::test_no_conflict_single_use": "passed",
+ "tests/test_feature_conflicts_with.py::test_order_of_names_first_conflict_wins": "passed",
+ "tests/test_feature_conflicts_with.py::test_unknown_name_raises_even_if_not_given": "failed"
+}

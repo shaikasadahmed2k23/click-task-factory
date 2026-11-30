@@ -1,0 +1,26 @@
+  1/1 Mean: 0.000 ---------------------------------------- 0:03:40 0:00:00
+adhoc • nop
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 3m 41s
+Results written to 
+D:\.A_Desktop_2026\WispherFlow_Submission\.work\harbor\option-conflicts-with\no
+p\2026-11-30__22-49-40\result.json
+Inspect results by running `harbor view 
+D:\.A_Desktop_2026\WispherFlow_Submission\.work\harbor\option-conflicts-with\no
+p`
+Share results by running `harbor upload 
+D:\.A_Desktop_2026\WispherFlow_Submission\.work\harbor\option-conflicts-with\no
+p\2026-11-30__22-49-40`
+

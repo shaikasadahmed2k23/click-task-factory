@@ -23,7 +23,7 @@ def run_harbor(task_id: str) -> bool:
     task_dir = config.TASKS_DIR / task_id
     summary = {}
     for agent, expected in (("nop", 0.0), ("oracle", 1.0)):
-        out = config.HARBOR_DIR / agent
+        out = config.HARBOR_DIR / task_id / agent
         if out.exists():
             shutil.rmtree(out)
         out.mkdir(parents=True)

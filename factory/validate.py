@@ -14,21 +14,26 @@ from pathlib import Path
 from factory import config
 from factory.dockerrun import build_task_image, docker_run
 from factory.mutation import run_mutation
-from factory.package import package
-from factory.specs import get_task
+from factory.package import PackageError, package
+from factory.plan import get_task
 from factory.util import run, write_json
 
 NON_FAILURE = {"passed", "skipped", "xfailed", "xpassed"}
 KILL_TARGET = 0.8
+MIN_F2P = 6
 
 
 def harbor_bin() -> str:
-    exe = config.ROOT / ".venv" / ("Scripts" if sys.platform == "win32" else "bin") / "harbor"
-    if exe.with_suffix(".exe").exists() if sys.platform == "win32" else exe.exists():
-        return str(exe)
+    """Locate the harbor executable: next to this interpreter, in ./.venv, or on PATH."""
+    scripts = "Scripts" if sys.platform == "win32" else "bin"
+    exe = "harbor.exe" if sys.platform == "win32" else "harbor"
+    for d in (Path(sys.executable).parent, config.ROOT / ".venv" / scripts):
+        if (d / exe).exists():
+            return str(d / exe)
     found = shutil.which("harbor")
     if not found:
-        raise SystemExit("harbor not found: python -m venv .venv && .venv/Scripts/pip install 'harbor==0.25.*'")
+        raise SystemExit("harbor not found: python -m venv .venv && .venv/Scripts/pip install 'harbor==0.25.*' "
+                         "and run factory with that interpreter")
     return found
 
 
@@ -95,16 +100,27 @@ def lint(task_dir: Path, out_dir: Path) -> dict:
     return {"exit_code": res.returncode, "passed": res.returncode == 0, "output": text[-3000:]}
 
 
-def validate(task_id: str, max_mutants: int = 40) -> bool:
+def validate(task_id: str, max_mutants: int = 40) -> dict:
+    """Full validation of one task. Always writes reports/<id>/validation.json; returns the report."""
     spec = get_task(task_id)
-    task_dir = package(task_id)               # includes auto-prune + F2P discovery
     report_dir = config.REPORTS_DIR / task_id
     logs_root = report_dir / "logs"
     logs_root.mkdir(parents=True, exist_ok=True)
     meta = json.loads((config.GEN_DIR / task_id / "meta.json").read_text(encoding="utf-8"))
+    base = {"task_id": task_id, "category": spec.category, "generator": meta.get("generator"),
+            "models_used": meta.get("models_used")}
+
+    try:
+        task_dir = package(task_id)           # F2P discovery + auto-prune
+    except PackageError as exc:
+        report = {**base, "ok": False, "checks": {"packaged": False},
+                  "failure_reasons": ["packaging failed (draft defect)"], "package_error": str(exc)}
+        write_json(report_dir / "validation.json", report)
+        print(f"PACKAGING FAILED: {exc}")
+        return report
+
     patch_text = (task_dir / "solution" / "solution.patch").read_text(encoding="utf-8")
     tag = build_task_image(task_dir, task_id)
-
     nop = run_verifier(task_dir, tag, logs_root / "nop_verifier", oracle=False)
     oracle = run_verifier(task_dir, tag, logs_root / "oracle_verifier", oracle=True)
     mutation = run_mutation(task_dir, tag, report_dir / "mutation", max_mutants)
@@ -117,20 +133,21 @@ def validate(task_id: str, max_mutants: int = 40) -> bool:
         "nop_all_f2p_fail": nop["f2p_passing"] == 0,
         "nop_all_p2p_pass": nop["p2p_bad"] == 0,
         "oracle_reward_1": oracle["reward"] == 1.0,
+        "f2p_at_least_6": nop["f2p_total"] >= MIN_F2P,
         "mutation_kill_rate_ge_80": (mutation["kill_rate"] or 0) >= KILL_TARGET,
         "novelty": nov["passed"],
         "lint_clean": lnt["passed"],
     }
-    ok = all(checks.values())
-    slim_mut = {k: v for k, v in mutation.items() if k != "results"}
-    write_json(report_dir / "validation.json", {
-        "task_id": task_id, "category": spec.category, "ok": ok, "checks": checks,
-        "nop": nop, "oracle": oracle, "mutation": slim_mut, "novelty": nov, "lint": lnt, "prune": prune,
-        "generator": meta.get("generator"), "models_used": meta.get("models_used"),
-    })
-    print("\n=== VALIDATION " + task_id + " ===")
+    reasons = [k for k, v in checks.items() if not v]
+    ok = not reasons
+    report = {**base, "ok": ok, "checks": checks, "failure_reasons": reasons,
+              "nop": nop, "oracle": oracle,
+              "mutation": {k: v for k, v in mutation.items() if k != "results"},
+              "novelty": nov, "lint": lnt, "prune": prune}
+    write_json(report_dir / "validation.json", report)
+    print("=== VALIDATION " + task_id + " ===")
     for k, v in checks.items():
         print(f"  {'PASS' if v else 'FAIL'}  {k}")
     print(f"  nop reward={nop['reward']} oracle reward={oracle['reward']} "
-          f"kill_rate={mutation['kill_rate']} ({mutation['killed']}/{mutation['run']})")
-    return ok
+          f"kill_rate={mutation['kill_rate']} ({mutation['killed']}/{mutation['run']}) f2p={nop['f2p_total']}")
+    return report

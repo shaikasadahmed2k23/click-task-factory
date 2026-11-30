@@ -1,0 +1,122 @@
+[
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m001",
+    "line": 1369
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m002",
+    "line": 1370
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m003",
+    "line": 1371
+  },
+  {
+    "desc": "boolop Or->And",
+    "file": "src/click/core.py",
+    "id": "m004",
+    "line": 1374
+  },
+  {
+    "desc": "drop `not`",
+    "file": "src/click/core.py",
+    "id": "m005",
+    "line": 1374
+  },
+  {
+    "desc": "drop `not`",
+    "file": "src/click/core.py",
+    "id": "m006",
+    "line": 1374
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m007",
+    "line": 1377
+  },
+  {
+    "desc": "cmp NotIn->In",
+    "file": "src/click/core.py",
+    "id": "m008",
+    "line": 1380
+  },
+  {
+    "desc": "stmt Raise -> pass",
+    "file": "src/click/core.py",
+    "id": "m009",
+    "line": 1381
+  },
+  {
+    "desc": "cmp NotEq->Eq",
+    "file": "src/click/core.py",
+    "id": "m010",
+    "line": 1386
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/core.py",
+    "id": "m011",
+    "line": 1387
+  },
+  {
+    "desc": "cmp NotIn->In",
+    "file": "src/click/core.py",
+    "id": "m012",
+    "line": 1389
+  },
+  {
+    "desc": "cmp In->NotIn",
+    "file": "src/click/core.py",
+    "id": "m013",
+    "line": 1393
+  },
+  {
+    "desc": "stmt Raise -> pass",
+    "file": "src/click/core.py",
+    "id": "m014",
+    "line": 1394
+  },
+  {
+    "desc": "drop `not`",
+    "file": "src/click/core.py",
+    "id": "m015",
+    "line": 1411
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/core.py",
+    "id": "m016",
+    "line": 1412
+  },
+  {
+    "desc": "cmp Is->IsNot",
+    "file": "src/click/core.py",
+    "id": "m017",
+    "line": 3051
+  },
+  {
+    "desc": "stmt AnnAssign -> pass",
+    "file": "src/click/core.py",
+    "id": "m018",
+    "line": 3052
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m019",
+    "line": 3054
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m020",
+    "line": 3056
+  }
+]

@@ -1,0 +1,77 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..16427e0 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1364,6 +1364,40 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    def _check_conflicts(self, ctx: Context) -> None:
++        """Raise if mutually exclusive options were explicitly given."""
++        params = self.get_params(ctx)
++        by_name = {p.name: p for p in params}
++        explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++
++        for param in params:
++            if not isinstance(param, Option) or not param.conflicts_with:
++                continue
++
++            others = []
++
++            for name in param.conflicts_with:
++                if name not in by_name:
++                    raise ValueError(
++                        f"Option {param.name!r} lists unknown parameter {name!r}"
++                        " in conflicts_with."
++                    )
++
++                if name != param.name:
++                    others.append(by_name[name])
++
++            if ctx.get_parameter_source(param.name) not in explicit:  # type: ignore[arg-type]
++                continue
++
++            for other in others:
++                if ctx.get_parameter_source(other.name) in explicit:  # type: ignore[arg-type]
++                    raise UsageError(
++                        _("{a} cannot be used together with {b}.").format(
++                            a=param.get_error_hint(ctx), b=other.get_error_hint(ctx)
++                        ),
++                        ctx=ctx,
++                    )
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+@@ -1374,6 +1408,9 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        if not ctx.resilient_parsing:
++            self._check_conflicts(ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2999,6 +3036,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: str | cabc.Iterable[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3048,13 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        if conflicts_with is None:
++            self.conflicts_with: tuple[str, ...] = ()
++        elif isinstance(conflicts_with, str):
++            self.conflicts_with = (conflicts_with,)
++        else:
++            self.conflicts_with = tuple(conflicts_with)
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:

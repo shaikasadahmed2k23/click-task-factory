@@ -13,8 +13,12 @@ from pathlib import Path
 from factory import config
 from factory.baseline import render_dockerfile
 from factory.dockerrun import assets_mount, build_task_image, docker_run
-from factory.specs import TaskSpec, get_task
+from factory.plan import TaskSpec, get_task
 from factory.util import write_json, write_text
+
+class PackageError(Exception):
+    """The draft cannot be packaged (draft defect, not a harness crash)."""
+
 
 PYTEST_FEATURE = ("python -m pytest -p outcomes_plugin --continue-on-collection-errors "
                   "-p no:cacheprovider -q tests/test_feature_*.py")
@@ -124,7 +128,7 @@ def package(task_id: str) -> Path:
         nop = run_feature_tests(task_dir, tag, work, with_solution=False, name="feature_nop")
         broken = sorted(k for k, v in oracle.items() if v != "passed")
         if broken:
-            raise SystemExit("feature tests that do NOT pass with the solution (draft defect):\n  "
+            raise PackageError("feature tests that do NOT pass with the solution (draft defect):\n  "
                              + "\n  ".join(f"{k}: {oracle[k]}" for k in broken))
         passes_at_nop = sorted(k for k in oracle if nop.get(k) == "passed")
         if not passes_at_nop:
@@ -139,11 +143,11 @@ def package(task_id: str) -> Path:
         path = task_dir / "tests" / test_name
         write_text(path, _remove_functions(path.read_text(encoding="utf-8"), gone))
     else:
-        raise SystemExit("pruning did not converge")
+        raise PackageError("pruning did not converge")
 
     f2p = sorted(oracle)
     if not f2p:
-        raise SystemExit("no fail-to-pass tests remain after pruning")
+        raise PackageError("no fail-to-pass tests remain after pruning")
     if len(f2p) < 6:
         print(f"WARNING: only {len(f2p)} F2P tests (target 6-10)")
     write_json(task_dir / "tests" / "fail_to_pass.json", f2p)

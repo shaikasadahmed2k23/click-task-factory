@@ -1,0 +1,21 @@
+{
+  "attempts": 1,
+  "attempts_so_far": 1,
+  "backend": "claude-code",
+  "category": "param_interaction",
+  "cost_usd": 0.2849389,
+  "generator": "claude-code (headless `claude -p`)",
+  "identifiers": [
+    "conflicts_with"
+  ],
+  "models_used": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "num_turns": 16,
+  "slug": "conflicts_with",
+  "task_id": "option-conflicts-with",
+  "title": "Option conflicts_with (mutually exclusive parameters)",
+  "total_cost_usd": 0.2849,
+  "total_turns": 16
+}

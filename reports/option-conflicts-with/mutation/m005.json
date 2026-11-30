@@ -1,0 +1,4 @@
+{
+ "tests/test_feature_conflicts_with.py::test_attribute_normalization": "passed",
+ "tests/test_feature_conflicts_with.py::test_decorator_and_conflict_message": "failed"
+}

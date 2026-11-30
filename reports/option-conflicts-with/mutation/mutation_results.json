@@ -1,0 +1,162 @@
+[
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m001",
+    "line": 1369,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_declared_on_other_side_and_both"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m002",
+    "line": 1370,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_declared_on_other_side_and_both"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m003",
+    "line": 1371,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_declared_on_other_side_and_both"
+  },
+  {
+    "desc": "boolop Or->And",
+    "file": "src/click/core.py",
+    "id": "m004",
+    "line": 1374,
+    "killed": false,
+    "killed_by": null
+  },
+  {
+    "desc": "drop `not`",
+    "file": "src/click/core.py",
+    "id": "m005",
+    "line": 1374,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_declared_on_other_side_and_both"
+  },
+  {
+    "desc": "drop `not`",
+    "file": "src/click/core.py",
+    "id": "m006",
+    "line": 1374,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_declared_on_other_side_and_both"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m007",
+    "line": 1377,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_declared_on_other_side_and_both"
+  },
+  {
+    "desc": "cmp NotIn->In",
+    "file": "src/click/core.py",
+    "id": "m008",
+    "line": 1380,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_declared_on_other_side_and_both"
+  },
+  {
+    "desc": "stmt Raise -> pass",
+    "file": "src/click/core.py",
+    "id": "m009",
+    "line": 1381,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_resilient_parsing_skips_checks"
+  },
+  {
+    "desc": "cmp NotEq->Eq",
+    "file": "src/click/core.py",
+    "id": "m010",
+    "line": 1386,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_declared_on_other_side_and_both"
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/core.py",
+    "id": "m011",
+    "line": 1387,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_declared_on_other_side_and_both"
+  },
+  {
+    "desc": "cmp NotIn->In",
+    "file": "src/click/core.py",
+    "id": "m012",
+    "line": 1389,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_declared_on_other_side_and_both"
+  },
+  {
+    "desc": "cmp In->NotIn",
+    "file": "src/click/core.py",
+    "id": "m013",
+    "line": 1393,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_declared_on_other_side_and_both"
+  },
+  {
+    "desc": "stmt Raise -> pass",
+    "file": "src/click/core.py",
+    "id": "m014",
+    "line": 1394,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_declared_on_other_side_and_both"
+  },
+  {
+    "desc": "drop `not`",
+    "file": "src/click/core.py",
+    "id": "m015",
+    "line": 1411,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_declared_on_other_side_and_both"
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/core.py",
+    "id": "m016",
+    "line": 1412,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_declared_on_other_side_and_both"
+  },
+  {
+    "desc": "cmp Is->IsNot",
+    "file": "src/click/core.py",
+    "id": "m017",
+    "line": 3051,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_attribute_normalization"
+  },
+  {
+    "desc": "stmt AnnAssign -> pass",
+    "file": "src/click/core.py",
+    "id": "m018",
+    "line": 3052,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_attribute_normalization"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m019",
+    "line": 3054,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_attribute_normalization"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/core.py",
+    "id": "m020",
+    "line": 3056,
+    "killed": true,
+    "killed_by": "tests/test_feature_conflicts_with.py::test_attribute_normalization"
+  }
+]

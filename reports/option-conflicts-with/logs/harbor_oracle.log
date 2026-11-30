@@ -1,0 +1,26 @@
+  1/1 Mean: 1.000 ---------------------------------------- 0:03:38 0:00:00
+adhoc • oracle
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 3m 40s
+Results written to 
+D:\.A_Desktop_2026\WispherFlow_Submission\.work\harbor\option-conflicts-with\or
+acle\2026-11-30__22-54-28\result.json
+Inspect results by running `harbor view 
+D:\.A_Desktop_2026\WispherFlow_Submission\.work\harbor\option-conflicts-with\or
+acle`
+Share results by running `harbor upload 
+D:\.A_Desktop_2026\WispherFlow_Submission\.work\harbor\option-conflicts-with\or
+acle\2026-11-30__22-54-28`
+
