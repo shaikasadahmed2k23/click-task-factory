@@ -1,0 +1,34 @@
+{
+  "attempts": 1,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "backend": "claude-code",
+      "checks": {
+        "f2p_at_least_6": true,
+        "lint_clean": true,
+        "mutation_kill_rate_ge_80": true,
+        "nop_all_f2p_fail": true,
+        "nop_all_p2p_pass": true,
+        "nop_reward_0": true,
+        "novelty": true,
+        "oracle_reward_1": true
+      },
+      "cost_usd": 0.263587,
+      "f2p_count": 10,
+      "failure_reasons": [],
+      "kill_rate": 0.938,
+      "models_used": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "num_turns": 13,
+      "ok": true,
+      "repair": false
+    }
+  ],
+  "final_ok": true,
+  "task_id": "choice-allow-prefix",
+  "total_cost_usd": 0.2636,
+  "total_turns": 13
+}

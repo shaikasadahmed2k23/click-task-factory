@@ -1,0 +1,6 @@
+{
+ "tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact": "failed",
+ "tests/test_feature_choice_allow_prefix.py::test_attribute_and_default": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_exact_wins_over_prefix": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_unique_prefix_returns_original": "passed"
+}

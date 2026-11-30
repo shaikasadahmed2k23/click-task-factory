@@ -1,0 +1,4 @@
+{
+ "tests/test_feature_choice_allow_prefix.py::test_attribute_and_default": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_unique_prefix_returns_original": "failed"
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "desc": "stmt AnnAssign -> pass",
+    "file": "src/click/types.py",
+    "id": "m001",
+    "line": 376,
+    "killed": false,
+    "killed_by": null
+  },
+  {
+    "desc": "bool True->False",
+    "file": "src/click/types.py",
+    "id": "m002",
+    "line": 381,
+    "killed": true,
+    "killed_by": "tests/test_feature_choice_allow_prefix.py::test_case_sensitive_prefix"
+  },
+  {
+    "desc": "bool False->True",
+    "file": "src/click/types.py",
+    "id": "m003",
+    "line": 382,
+    "killed": true,
+    "killed_by": "tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m004",
+    "line": 386,
+    "killed": true,
+    "killed_by": "tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact"
+  },
+  {
+    "desc": "boolop And->Or",
+    "file": "src/click/types.py",
+    "id": "m005",
+    "line": 481,
+    "killed": true,
+    "killed_by": "tests/test_feature_choice_allow_prefix.py::test_case_insensitive_prefix_and_ambiguity_uses_original_input"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m006",
+    "line": 482,
+    "killed": true,
+    "killed_by": "tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact"
+  },
+  {
+    "desc": "cmp Eq->NotEq",
+    "file": "src/click/types.py",
+    "id": "m007",
+    "line": 488,
+    "killed": true,
+    "killed_by": "tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact"
+  },
+  {
+    "desc": "int 1->2",
+    "file": "src/click/types.py",
+    "id": "m008",
+    "line": 488,
+    "killed": true,
+    "killed_by": "tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact"
+  },
+  {
+    "desc": "int 0->1",
+    "file": "src/click/types.py",
+    "id": "m009",
+    "line": 489,
+    "killed": true,
+    "killed_by": "tests/test_feature_choice_allow_prefix.py::test_case_insensitive_prefix_and_ambiguity_uses_original_input"
+  },
+  {
+    "desc": "int 0->1",
+    "file": "src/click/types.py",
+    "id": "m010",
+    "line": 489,
+    "killed": true,
+    "killed_by": "tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact"
+  },
+  {
+    "desc": "stmt Return -> pass",
+    "file": "src/click/types.py",
+    "id": "m011",
+    "line": 489,
+    "killed": true,
+    "killed_by": "tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact"
+  },
+  {
+    "desc": "cmp Gt->LtE",
+    "file": "src/click/types.py",
+    "id": "m012",
+    "line": 491,
+    "killed": true,
+    "killed_by": "tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact"
+  },
+  {
+    "desc": "int 1->2",
+    "file": "src/click/types.py",
+    "id": "m013",
+    "line": 491,
+    "killed": true,
+    "killed_by": "tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m014",
+    "line": 492,
+    "killed": true,
+    "killed_by": "tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact"
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/types.py",
+    "id": "m015",
+    "line": 493,
+    "killed": true,
+    "killed_by": "tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact"
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/types.py",
+    "id": "m016",
+    "line": 501,
+    "killed": true,
+    "killed_by": "tests/test_feature_choice_allow_prefix.py::test_case_insensitive_prefix_and_ambiguity_uses_original_input"
+  }
+]
