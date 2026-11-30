@@ -1,0 +1,266 @@
+[
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m001",
+    "line": 890,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bare_numbers_are_seconds"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m002",
+    "line": 891,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m003",
+    "line": 894,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m004",
+    "line": 897,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m005",
+    "line": 919,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bare_numbers_are_seconds"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m006",
+    "line": 922,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bare_numbers_are_seconds"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m007",
+    "line": 923,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bare_numbers_are_seconds"
+  },
+  {
+    "desc": "stmt Return -> pass",
+    "file": "src/click/types.py",
+    "id": "m008",
+    "line": 927,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bare_numbers_are_seconds"
+  },
+  {
+    "desc": "drop `not`",
+    "file": "src/click/types.py",
+    "id": "m009",
+    "line": 929,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt Return -> pass",
+    "file": "src/click/types.py",
+    "id": "m010",
+    "line": 930,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt AnnAssign -> pass",
+    "file": "src/click/types.py",
+    "id": "m011",
+    "line": 932,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m012",
+    "line": 933,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m013",
+    "line": 936,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "cmp In->NotIn",
+    "file": "src/click/types.py",
+    "id": "m014",
+    "line": 938,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt Return -> pass",
+    "file": "src/click/types.py",
+    "id": "m015",
+    "line": 939,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/types.py",
+    "id": "m016",
+    "line": 941,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt AugAssign -> pass",
+    "file": "src/click/types.py",
+    "id": "m017",
+    "line": 942,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt Return -> pass",
+    "file": "src/click/types.py",
+    "id": "m018",
+    "line": 944,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m019",
+    "line": 950,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m020",
+    "line": 952,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bare_numbers_are_seconds"
+  },
+  {
+    "desc": "cmp Is->IsNot",
+    "file": "src/click/types.py",
+    "id": "m021",
+    "line": 954,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bare_numbers_are_seconds"
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/types.py",
+    "id": "m022",
+    "line": 955,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m023",
+    "line": 961,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bare_numbers_are_seconds"
+  },
+  {
+    "desc": "boolop And->Or",
+    "file": "src/click/types.py",
+    "id": "m024",
+    "line": 963,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bare_numbers_are_seconds"
+  },
+  {
+    "desc": "cmp IsNot->Is",
+    "file": "src/click/types.py",
+    "id": "m025",
+    "line": 963,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bare_numbers_are_seconds"
+  },
+  {
+    "desc": "cmp Lt->GtE",
+    "file": "src/click/types.py",
+    "id": "m026",
+    "line": 963,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/types.py",
+    "id": "m027",
+    "line": 964,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "boolop And->Or",
+    "file": "src/click/types.py",
+    "id": "m028",
+    "line": 972,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bare_numbers_are_seconds"
+  },
+  {
+    "desc": "cmp Gt->LtE",
+    "file": "src/click/types.py",
+    "id": "m029",
+    "line": 972,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "cmp IsNot->Is",
+    "file": "src/click/types.py",
+    "id": "m030",
+    "line": 972,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bare_numbers_are_seconds"
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/types.py",
+    "id": "m031",
+    "line": 973,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bounds_messages_and_inclusive"
+  },
+  {
+    "desc": "stmt Return -> pass",
+    "file": "src/click/types.py",
+    "id": "m032",
+    "line": 981,
+    "killed": true,
+    "killed_by": "tests/test_feature_duration_type.py::test_bare_numbers_are_seconds"
+  },
+  {
+    "desc": "stmt Return -> pass",
+    "file": "src/click/types.py",
+    "id": "m033",
+    "line": 984,
+    "killed": false,
+    "killed_by": null
+  }
+]

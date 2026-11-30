@@ -1,0 +1,33 @@
+m001 KILLED   src/click/types.py:890 stmt Assign -> pass
+m002 KILLED   src/click/types.py:891 stmt Assign -> pass
+m003 KILLED   src/click/types.py:894 stmt Assign -> pass
+m004 KILLED   src/click/types.py:897 stmt Assign -> pass
+m005 KILLED   src/click/types.py:919 stmt Assign -> pass
+m006 KILLED   src/click/types.py:922 stmt Assign -> pass
+m007 KILLED   src/click/types.py:923 stmt Assign -> pass
+m008 KILLED   src/click/types.py:927 stmt Return -> pass
+m009 KILLED   src/click/types.py:929 drop `not`
+m010 KILLED   src/click/types.py:930 stmt Return -> pass
+m011 KILLED   src/click/types.py:932 stmt AnnAssign -> pass
+m012 KILLED   src/click/types.py:933 stmt Assign -> pass
+m013 KILLED   src/click/types.py:936 stmt Assign -> pass
+m014 KILLED   src/click/types.py:938 cmp In->NotIn
+m015 KILLED   src/click/types.py:939 stmt Return -> pass
+m016 KILLED   src/click/types.py:941 stmt Expr -> pass
+m017 KILLED   src/click/types.py:942 stmt AugAssign -> pass
+m018 KILLED   src/click/types.py:944 stmt Return -> pass
+m019 KILLED   src/click/types.py:950 stmt Assign -> pass
+m020 KILLED   src/click/types.py:952 stmt Assign -> pass
+m021 KILLED   src/click/types.py:954 cmp Is->IsNot
+m022 KILLED   src/click/types.py:955 stmt Expr -> pass
+m023 KILLED   src/click/types.py:961 stmt Assign -> pass
+m024 KILLED   src/click/types.py:963 boolop And->Or
+m025 KILLED   src/click/types.py:963 cmp IsNot->Is
+m026 KILLED   src/click/types.py:963 cmp Lt->GtE
+m027 KILLED   src/click/types.py:964 stmt Expr -> pass
+m028 KILLED   src/click/types.py:972 boolop And->Or
+m029 KILLED   src/click/types.py:972 cmp Gt->LtE
+m030 KILLED   src/click/types.py:972 cmp IsNot->Is
+m031 KILLED   src/click/types.py:973 stmt Expr -> pass
+m032 KILLED   src/click/types.py:981 stmt Return -> pass
+m033 SURVIVED src/click/types.py:984 stmt Return -> pass

@@ -1,0 +1,4 @@
+{
+ "tests/test_feature_duration_type.py::test_bare_numbers_are_seconds": "failed",
+ "tests/test_feature_duration_type.py::test_basic_attributes_and_info": "passed"
+}

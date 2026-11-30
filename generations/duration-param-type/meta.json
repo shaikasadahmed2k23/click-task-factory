@@ -1,0 +1,21 @@
+{
+  "attempts": 1,
+  "attempts_so_far": 1,
+  "backend": "claude-code",
+  "category": "new_param_type",
+  "cost_usd": 0.34105250000000004,
+  "generator": "claude-code (headless `claude -p`)",
+  "identifiers": [
+    "Duration"
+  ],
+  "models_used": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "num_turns": 21,
+  "slug": "duration_type",
+  "task_id": "duration-param-type",
+  "title": "click.Duration parameter type",
+  "total_cost_usd": 0.3411,
+  "total_turns": 21
+}

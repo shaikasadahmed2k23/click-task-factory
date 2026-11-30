@@ -1,0 +1,134 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..c1ffd29 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -885,6 +887,103 @@ class BoolParamType(ParamType[bool]):
+         return "BOOL"
+ 
+ 
++_DURATION_NUMBER = r"\d+(?:\.\d+)?"
++_DURATION_COMPONENT_RE = re.compile(
++    rf"({_DURATION_NUMBER})\s*(ms|[wdhms])", re.IGNORECASE | re.ASCII
++)
++_DURATION_FULL_RE = re.compile(
++    rf"(?:{_DURATION_NUMBER}\s*(?:ms|[wdhms])\s*)+", re.IGNORECASE | re.ASCII
++)
++_DURATION_UNITS = {
++    "w": "weeks",
++    "d": "days",
++    "h": "hours",
++    "m": "minutes",
++    "s": "seconds",
++    "ms": "milliseconds",
++}
++
++
++class Duration(ParamType[timedelta]):
++    """The Duration type converts strings like ``90``, ``30s`` or ``1h30m``
++    into `datetime.timedelta` objects.
++
++    A plain number is a number of seconds. Otherwise the value is one or more
++    ``<number><unit>`` components, where the unit is one of ``w``, ``d``,
++    ``h``, ``m``, ``s`` or ``ms`` (case-insensitive), each used at most once.
++
++    :param min: The minimum allowed duration (inclusive).
++    :param max: The maximum allowed duration (inclusive).
++    """
++
++    name = "duration"
++
++    def __init__(self, min: timedelta | None = None, max: timedelta | None = None):
++        self.min = min
++        self.max = max
++
++    def _parse(self, text: str) -> timedelta | None:
++        if re.fullmatch(_DURATION_NUMBER, text, re.ASCII):
++            return timedelta(seconds=float(text))
++
++        if not _DURATION_FULL_RE.fullmatch(text):
++            return None
++
++        seen: set[str] = set()
++        result = timedelta()
++
++        for number, unit in _DURATION_COMPONENT_RE.findall(text):
++            unit = unit.lower()
++
++            if unit in seen:
++                return None
++
++            seen.add(unit)
++            result += timedelta(**{_DURATION_UNITS[unit]: float(number)})
++
++        return result
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            result = value
++        else:
++            parsed = self._parse(str(value).strip())
++
++            if parsed is None:
++                self.fail(
++                    _("{value!r} is not a valid duration.").format(value=value),
++                    param,
++                    ctx,
++                )
++
++            result = parsed
++
++        if self.min is not None and result < self.min:
++            self.fail(
++                _("{value!r} is shorter than the minimum duration {min}.").format(
++                    value=value, min=self.min
++                ),
++                param,
++                ctx,
++            )
++
++        if self.max is not None and result > self.max:
++            self.fail(
++                _("{value!r} is longer than the maximum duration {max}.").format(
++                    value=value, max=self.max
++                ),
++                param,
++                ctx,
++            )
++
++        return result
++
++    def __repr__(self) -> str:
++        return "Duration"
++
++
+ class UUIDParameterType(ParamType[uuid.UUID]):
+     name = "uuid"
+ 

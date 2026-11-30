@@ -1,0 +1,19 @@
+{
+ "tests/test_feature_duration_type.py::test_bare_numbers_are_seconds": "passed",
+ "tests/test_feature_duration_type.py::test_basic_attributes_and_info": "passed",
+ "tests/test_feature_duration_type.py::test_case_and_whitespace": "passed",
+ "tests/test_feature_duration_type.py::test_invalid_values[   ]": "passed",
+ "tests/test_feature_duration_type.py::test_invalid_values[+5s]": "passed",
+ "tests/test_feature_duration_type.py::test_invalid_values[-1]": "passed",
+ "tests/test_feature_duration_type.py::test_invalid_values[-5s]": "passed",
+ "tests/test_feature_duration_type.py::test_invalid_values[.5h]": "passed",
+ "tests/test_feature_duration_type.py::test_invalid_values[1,5s]": "passed",
+ "tests/test_feature_duration_type.py::test_invalid_values[1.h]": "passed",
+ "tests/test_feature_duration_type.py::test_invalid_values[1h 2h]": "failed",
+ "tests/test_feature_duration_type.py::test_invalid_values[1h30]": "passed",
+ "tests/test_feature_duration_type.py::test_invalid_values[5x]": "passed",
+ "tests/test_feature_duration_type.py::test_invalid_values[]": "passed",
+ "tests/test_feature_duration_type.py::test_invalid_values[h]": "passed",
+ "tests/test_feature_duration_type.py::test_timedelta_passthrough": "passed",
+ "tests/test_feature_duration_type.py::test_units_and_sums": "passed"
+}
