@@ -1,0 +1,5 @@
+{
+  "base_task": "choice-allow-prefix",
+  "defect": "8 parametrized tests assert only exit_code == 0 on unique prefixes",
+  "expected_catch": "mutation kill rate < 80% -> rejected; repair loop must add specific tests"
+}

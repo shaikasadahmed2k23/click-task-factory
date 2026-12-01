@@ -1,0 +1,5 @@
+{
+  "base_task": "choice-allow-prefix",
+  "defect": "3 extra tests exercise only pre-existing behaviour (pass without the feature)",
+  "expected_catch": "package auto-prune removes them; task still validates"
+}

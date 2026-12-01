@@ -52,7 +52,7 @@ def build_feedback_summary(task_id: str, report: dict) -> str:
 
 
 def produce(task_id: str, backend: str, model: str | None = None, max_retries: int = 2,
-            do_validate: bool = True) -> dict:
+            do_validate: bool = True, seed: bool = False) -> dict:
     spec = get_task(task_id)
     out = config.GEN_DIR / task_id
 
@@ -68,7 +68,11 @@ def produce(task_id: str, backend: str, model: str | None = None, max_retries: i
               f"{' (repair)' if feedback else ''} #####", flush=True)
         rec = {"attempt": n + 1, "backend": backend, "repair": bool(feedback)}
         try:
-            info = generate_once(spec, backend, model, out, feedback)
+            if seed and n == 0:   # failure-case runs: attempt 1 is the pre-built (faulty) draft
+                info = {"generator": "seeded draft (generations/_faulty)", "models_used": [],
+                        "cost_usd": 0, "num_turns": 0}
+            else:
+                info = generate_once(spec, backend, model, out, feedback)
         except Exception as exc:  # generation itself failed (e.g. empty patch)
             rec.update(ok=False, error=f"generation: {exc}")
             attempts.append(rec)

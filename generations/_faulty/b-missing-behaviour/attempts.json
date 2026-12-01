@@ -1,0 +1,59 @@
+{
+  "attempts": 3,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "backend": "claude-code",
+      "checks": {
+        "packaged": false
+      },
+      "cost_usd": 0,
+      "f2p_count": null,
+      "failure_reasons": [
+        "packaging failed (draft defect)"
+      ],
+      "feedback": "Failed checks: packaging failed (draft defect)\n\n- packaging error:\nfeature tests that do NOT pass with the solution (draft defect):\n  tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact: failed\n  tests/test_feature_choice_allow_prefix.py::test_case_insensitive_prefix_and_ambiguity_uses_original_input: failed\n  tests/test_feature_choice_allow_prefix.py::test_enum_prefix: failed",
+      "kill_rate": null,
+      "models_used": [],
+      "num_turns": 0,
+      "ok": false,
+      "repair": false
+    },
+    {
+      "attempt": 2,
+      "backend": "claude-code",
+      "error": "generation: claude -p failed (1): ",
+      "ok": false,
+      "repair": true
+    },
+    {
+      "attempt": 3,
+      "backend": "claude-code",
+      "checks": {
+        "f2p_at_least_6": true,
+        "lint_clean": true,
+        "mutation_kill_rate_ge_80": true,
+        "nop_all_f2p_fail": true,
+        "nop_all_p2p_pass": true,
+        "nop_reward_0": true,
+        "novelty": true,
+        "oracle_reward_1": true
+      },
+      "cost_usd": 0.09365330000000001,
+      "f2p_count": 10,
+      "failure_reasons": [],
+      "kill_rate": 0.938,
+      "models_used": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "num_turns": 7,
+      "ok": true,
+      "repair": true
+    }
+  ],
+  "final_ok": true,
+  "task_id": "_faulty/b-missing-behaviour",
+  "total_cost_usd": 0.0937,
+  "total_turns": 7
+}

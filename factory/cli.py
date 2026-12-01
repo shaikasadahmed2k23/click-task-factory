@@ -12,6 +12,7 @@ def main(argv=None) -> int:
     sub.add_parser("baseline", help="Run the full suite in Docker -> .work/baseline_p2p.json")
     sub.add_parser("pin-image", help="Resolve the python base image to a sha256 digest (image.lock.json)")
 
+    sub.add_parser("faulty", help="build the 3 deliberately faulty drafts in generations/_faulty/")
     sub.add_parser("plan", help="taxonomy + surface.json -> plan.json")
     sub.add_parser("diversity", help="unique categories + pairwise Jaccard of touched functions")
     pa = sub.add_parser("all", help="analyze, baseline, plan, generate/replay, validate, diversity, harbor")
@@ -32,6 +33,8 @@ def main(argv=None) -> int:
             p.add_argument("--model", default=None)
             p.add_argument("--max-retries", type=int, default=2)
             p.add_argument("--no-validate", action="store_true")
+            p.add_argument("--seed-draft", action="store_true",
+                           help="attempt 1 = the existing draft (failure-case runs)")
         if name == "validate":
             p.add_argument("--max-mutants", type=int, default=40)
 
@@ -51,7 +54,7 @@ def main(argv=None) -> int:
         pin_image()
     elif args.command == "generate":
         from factory.pipeline import produce
-        res = produce(args.task_id, args.backend, args.model, args.max_retries, not args.no_validate)
+        res = produce(args.task_id, args.backend, args.model, args.max_retries, not args.no_validate, args.seed_draft)
         return 0 if res.get("final_ok", True) is not False else 1
     elif args.command == "package":
         from factory.package import package
@@ -59,6 +62,9 @@ def main(argv=None) -> int:
     elif args.command == "validate":
         from factory.validate import validate
         return 0 if validate(args.task_id, args.max_mutants)["ok"] else 1
+    elif args.command == "faulty":
+        from factory.faulty import build
+        build()
     elif args.command == "plan":
         from factory.plan import make_plan
         make_plan()

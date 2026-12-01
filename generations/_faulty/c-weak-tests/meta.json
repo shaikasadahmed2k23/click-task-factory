@@ -1,0 +1,21 @@
+{
+  "attempts": 2,
+  "attempts_so_far": 2,
+  "backend": "claude-code",
+  "category": "type_behaviour_change",
+  "cost_usd": 0.1988259,
+  "generator": "claude-code (headless `claude -p`)",
+  "identifiers": [
+    "allow_prefix"
+  ],
+  "models_used": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "num_turns": 8,
+  "slug": "choice_allow_prefix",
+  "task_id": "faulty-c-weak-tests",
+  "title": "Choice allow_prefix (unique-prefix matching)",
+  "total_cost_usd": 0.1988,
+  "total_turns": 8
+}

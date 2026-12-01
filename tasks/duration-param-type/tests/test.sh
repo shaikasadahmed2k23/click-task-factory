@@ -1,6 +1,6 @@
 #!/bin/bash
 # Harbor verifier: copy feature tests in, run the FULL suite, grade.
-# Always writes /logs/verifier/reward.txt (0.0 on any harness problem).
+# grade.py writes /logs/verifier/reward.txt; if pytest produced no outcomes it writes nothing and exits non-zero (null reward).
 mkdir -p /logs/verifier
 rm -f /logs/verifier/reward.txt /logs/verifier/outcomes.json
 

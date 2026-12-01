@@ -1,0 +1,13 @@
+{
+  "f2p_count": 10,
+  "pruned": [
+    {
+      "attempt": 0,
+      "pruned_node_ids": [
+        "tests/test_feature_choice_allow_prefix.py::test_case_insensitive_exact_match_without_prefix_option",
+        "tests/test_feature_choice_allow_prefix.py::test_exact_match_without_prefix_option",
+        "tests/test_feature_choice_allow_prefix.py::test_invalid_choice_message_is_unchanged"
+      ]
+    }
+  ]
+}

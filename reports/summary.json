@@ -1,0 +1,91 @@
+{
+  "all_ok": true,
+  "diversity": {
+    "max_jaccard": 0.4,
+    "ok": true,
+    "threshold": 0.5,
+    "unique_categories": true
+  },
+  "tasks": [
+    {
+      "attempts": 1,
+      "category": "command_dispatch",
+      "cost_usd": 0.5029,
+      "f2p": 10,
+      "harbor_nop": 0.0,
+      "harbor_oracle": 1.0,
+      "lint_clean": true,
+      "mutation": "23/25 (92%)",
+      "native_nop": 0.0,
+      "native_oracle": 1.0,
+      "novelty": true,
+      "ok": true,
+      "task_id": "group-command-aliases",
+      "turns": 22
+    },
+    {
+      "attempts": 1,
+      "category": "param_interaction",
+      "cost_usd": 0.2849,
+      "f2p": 10,
+      "harbor_nop": 0.0,
+      "harbor_oracle": 1.0,
+      "lint_clean": true,
+      "mutation": "19/20 (95%)",
+      "native_nop": 0.0,
+      "native_oracle": 1.0,
+      "novelty": true,
+      "ok": true,
+      "task_id": "option-conflicts-with",
+      "turns": 16
+    },
+    {
+      "attempts": 1,
+      "category": "type_behaviour_change",
+      "cost_usd": 0.2636,
+      "f2p": 10,
+      "harbor_nop": 0.0,
+      "harbor_oracle": 1.0,
+      "lint_clean": true,
+      "mutation": "15/16 (94%)",
+      "native_nop": 0.0,
+      "native_oracle": 1.0,
+      "novelty": true,
+      "ok": true,
+      "task_id": "choice-allow-prefix",
+      "turns": 13
+    },
+    {
+      "attempts": 1,
+      "category": "new_param_type",
+      "cost_usd": 0.3411,
+      "f2p": 26,
+      "harbor_nop": 0.0,
+      "harbor_oracle": 1.0,
+      "lint_clean": true,
+      "mutation": "32/33 (97%)",
+      "native_nop": 0.0,
+      "native_oracle": 1.0,
+      "novelty": true,
+      "ok": true,
+      "task_id": "duration-param-type",
+      "turns": 21
+    },
+    {
+      "attempts": 1,
+      "category": "help_rendering",
+      "cost_usd": 0.2899,
+      "f2p": 10,
+      "harbor_nop": 0.0,
+      "harbor_oracle": 1.0,
+      "lint_clean": true,
+      "mutation": "7/7 (100%)",
+      "native_nop": 0.0,
+      "native_oracle": 1.0,
+      "novelty": true,
+      "ok": true,
+      "task_id": "option-help-groups",
+      "turns": 19
+    }
+  ]
+}

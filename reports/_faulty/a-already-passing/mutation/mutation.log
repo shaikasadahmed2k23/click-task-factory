@@ -1,0 +1,16 @@
+m001 SURVIVED src/click/types.py:376 stmt AnnAssign -> pass
+m002 KILLED   src/click/types.py:381 bool True->False
+m003 KILLED   src/click/types.py:382 bool False->True
+m004 KILLED   src/click/types.py:386 stmt Assign -> pass
+m005 KILLED   src/click/types.py:481 boolop And->Or
+m006 KILLED   src/click/types.py:482 stmt Assign -> pass
+m007 KILLED   src/click/types.py:488 cmp Eq->NotEq
+m008 KILLED   src/click/types.py:488 int 1->2
+m009 KILLED   src/click/types.py:489 int 0->1
+m010 KILLED   src/click/types.py:489 int 0->1
+m011 KILLED   src/click/types.py:489 stmt Return -> pass
+m012 KILLED   src/click/types.py:491 cmp Gt->LtE
+m013 KILLED   src/click/types.py:491 int 1->2
+m014 KILLED   src/click/types.py:492 stmt Assign -> pass
+m015 KILLED   src/click/types.py:493 stmt Expr -> pass
+m016 KILLED   src/click/types.py:501 stmt Expr -> pass

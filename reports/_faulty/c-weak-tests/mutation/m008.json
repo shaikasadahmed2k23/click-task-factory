@@ -1,0 +1,3 @@
+{
+ "tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices0-sta-start]": "failed"
+}

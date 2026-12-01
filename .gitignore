@@ -3,3 +3,4 @@
 __pycache__/
 *.pyc
 reports/*/mutation/mutants/*.py
+tasks/_faulty/

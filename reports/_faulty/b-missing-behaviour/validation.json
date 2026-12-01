@@ -1,0 +1,73 @@
+{
+  "category": "type_behaviour_change",
+  "checks": {
+    "f2p_at_least_6": true,
+    "lint_clean": true,
+    "mutation_kill_rate_ge_80": true,
+    "nop_all_f2p_fail": true,
+    "nop_all_p2p_pass": true,
+    "nop_reward_0": true,
+    "novelty": true,
+    "oracle_reward_1": true
+  },
+  "failure_reasons": [],
+  "generator": "claude-code (headless `claude -p`)",
+  "lint": {
+    "exit_code": 0,
+    "output": "",
+    "passed": true
+  },
+  "models_used": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+  ],
+  "mutation": {
+    "candidates": 16,
+    "kill_rate": 0.938,
+    "killed": 15,
+    "run": 16,
+    "survivors": [
+      {
+        "desc": "stmt AnnAssign -> pass",
+        "file": "src/click/types.py",
+        "id": "m001",
+        "killed": false,
+        "killed_by": null,
+        "line": 376
+      }
+    ]
+  },
+  "nop": {
+    "f2p_failing": 10,
+    "f2p_passing": 0,
+    "f2p_total": 10,
+    "p2p_bad": 0,
+    "p2p_bad_sample": [],
+    "p2p_total": 2434,
+    "reward": 0.0
+  },
+  "novelty": {
+    "identifiers": {
+      "allow_prefix": 0
+    },
+    "matches": {},
+    "new_defs_in_upstream (info only)": {},
+    "passed": true,
+    "upstream_main_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+  },
+  "ok": true,
+  "oracle": {
+    "f2p_failing": 0,
+    "f2p_passing": 10,
+    "f2p_total": 10,
+    "p2p_bad": 0,
+    "p2p_bad_sample": [],
+    "p2p_total": 2434,
+    "reward": 1.0
+  },
+  "prune": {
+    "f2p_count": 10,
+    "pruned": []
+  },
+  "task_id": "_faulty/b-missing-behaviour"
+}

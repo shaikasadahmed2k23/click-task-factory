@@ -1,0 +1,20 @@
+click-task-factory
+Copyright (c) 2026 Team Falcon. The pipeline code (factory/) is licensed under the MIT License (see LICENSE).
+
+Third-party material
+--------------------
+This project reads, builds and modifies "click" (https://github.com/pallets/click, tag 8.5.1,
+commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1), which is
+Copyright 2014 Pallets, licensed under the BSD-3-Clause License:
+
+  https://github.com/pallets/click/blob/main/LICENSE.txt
+
+The generated task packages in tasks/ and generations/ derive from click:
+  * solution.patch files are modifications of click source files;
+  * test_feature_*.py files extend click's test conventions;
+  * the Dockerfiles fetch click at the base commit at build time.
+These derived files remain subject to click's BSD-3-Clause terms (redistribution of the
+patches must retain the Pallets copyright notice, the license conditions and the disclaimer).
+The Pallets name must not be used to endorse derived products without permission.
+
+Other tools used (not redistributed): Harbor 0.25.x, pytest 9.2.0, Docker, Claude Code.

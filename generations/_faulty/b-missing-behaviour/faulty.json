@@ -1,0 +1,5 @@
+{
+  "base_task": "choice-allow-prefix",
+  "defect": "solution omits the ambiguous-prefix error (falls through to the generic invalid-choice message)",
+  "expected_catch": "feature tests fail WITH the solution (oracle != 1.0); repair loop must fix the patch"
+}

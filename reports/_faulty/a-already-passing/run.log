@@ -1,0 +1,299 @@
+
+##### _faulty/a-already-passing: attempt 1/3 #####
+$ docker build -q -t click-task-env:faulty-a-already-passing D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\environment
+sha256:3722355c88c632dac1f7838ac722b0c7c409ecb65e91722084c6770bfb0de10c
+$ docker run --rm -w /app -v D:\.A_Desktop_2026\WispherFlow_Submission\factory\assets:/factory:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\tests:/tests:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\solution:/solution:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\.work\package\_faulty\a-already-passing:/out -e PYTHONPATH=/factory -e OUTCOMES_PATH=/out/feature_oracle.json click-task-env:faulty-a-already-passing bash -c git apply /solution/solution.patch && cp /tests/test_feature_*.py tests/ && python -m pytest -p outcomes_plugin --continue-on-collection-errors -p no:cacheprovider -q tests/test_feature_*.py
+.............                                                            [100%]
+13 passed in 1.01s
+$ docker run --rm -w /app -v D:\.A_Desktop_2026\WispherFlow_Submission\factory\assets:/factory:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\tests:/tests:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\solution:/solution:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\.work\package\_faulty\a-already-passing:/out -e PYTHONPATH=/factory -e OUTCOMES_PATH=/out/feature_nop.json click-task-env:faulty-a-already-passing bash -c cp /tests/test_feature_*.py tests/ && python -m pytest -p outcomes_plugin --continue-on-collection-errors -p no:cacheprovider -q tests/test_feature_*.py
+FFFFFFFFFF...                                                            [100%]
+=================================== FAILURES ===================================
+__________________________ test_attribute_and_default __________________________
+
+    def test_attribute_and_default():
+>       assert click.Choice(["a"], allow_prefix=True).allow_prefix is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:22: TypeError
+_____________________ test_unique_prefix_returns_original ______________________
+
+    def test_unique_prefix_returns_original():
+>       cli = make(["start", "stop", "stage"], allow_prefix=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_allow_prefix.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+choices = ['start', 'stop', 'stage'], kw = {'allow_prefix': True}
+
+    def make(choices, **kw):
+        @click.command()
+>       @click.argument("x", type=click.Choice(choices, **kw))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:10: TypeError
+_________________________ test_exact_wins_over_prefix __________________________
+
+    def test_exact_wins_over_prefix():
+>       cli = make(["start", "starting"], allow_prefix=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_allow_prefix.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+choices = ['start', 'starting'], kw = {'allow_prefix': True}
+
+    def make(choices, **kw):
+        @click.command()
+>       @click.argument("x", type=click.Choice(choices, **kw))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:10: TypeError
+_________________________ test_ambiguous_message_exact _________________________
+
+    def test_ambiguous_message_exact():
+>       c = click.Choice(["stage", "start", "stop"], allow_prefix=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:40: TypeError
+___________________________ test_no_match_and_empty ____________________________
+
+    def test_no_match_and_empty():
+>       c = click.Choice(["a", "ab"], allow_prefix=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:50: TypeError
+________ test_case_insensitive_prefix_and_ambiguity_uses_original_input ________
+
+    def test_case_insensitive_prefix_and_ambiguity_uses_original_input():
+>       c = click.Choice(["Alpha", "Beta", "Alps"], case_sensitive=False, allow_prefix=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:63: TypeError
+__________________________ test_case_sensitive_prefix __________________________
+
+    def test_case_sensitive_prefix():
+>       c = click.Choice(["Alpha"], allow_prefix=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:71: TypeError
+_______________________________ test_enum_prefix _______________________________
+
+    def test_enum_prefix():
+        class Color(enum.Enum):
+            RED = 1
+            REST = 2
+            BLUE = 3
+    
+>       c = click.Choice(Color, allow_prefix=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:84: TypeError
+__________________________ test_token_normalize_func ___________________________
+
+    def test_token_normalize_func():
+        @click.command(context_settings={"token_normalize_func": str.lower})
+>       @click.argument("x", type=click.Choice(["Alpha", "Beta"], allow_prefix=True))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:93: TypeError
+___________________________ test_option_with_default ___________________________
+
+    def test_option_with_default():
+        @click.command()
+        @click.option(
+>           "--m", type=click.Choice(["json", "yaml"], allow_prefix=True), default="yaml"
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:104: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_choice_allow_prefix.py::test_attribute_and_default
+FAILED tests/test_feature_choice_allow_prefix.py::test_unique_prefix_returns_original
+FAILED tests/test_feature_choice_allow_prefix.py::test_exact_wins_over_prefix
+FAILED tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact
+FAILED tests/test_feature_choice_allow_prefix.py::test_no_match_and_empty - T...
+FAILED tests/test_feature_choice_allow_prefix.py::test_case_insensitive_prefix_and_ambiguity_uses_original_input
+FAILED tests/test_feature_choice_allow_prefix.py::test_case_sensitive_prefix
+FAILED tests/test_feature_choice_allow_prefix.py::test_enum_prefix - TypeErro...
+FAILED tests/test_feature_choice_allow_prefix.py::test_token_normalize_func
+FAILED tests/test_feature_choice_allow_prefix.py::test_option_with_default - ...
+10 failed, 3 passed in 1.44s
+AUTO-PRUNE: 3 feature test(s) pass at nop: ['tests/test_feature_choice_allow_prefix.py::test_case_insensitive_exact_match_without_prefix_option', 'tests/test_feature_choice_allow_prefix.py::test_exact_match_without_prefix_option', 'tests/test_feature_choice_allow_prefix.py::test_invalid_choice_message_is_unchanged']
+$ docker run --rm -w /app -v D:\.A_Desktop_2026\WispherFlow_Submission\factory\assets:/factory:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\tests:/tests:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\solution:/solution:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\.work\package\_faulty\a-already-passing:/out -e PYTHONPATH=/factory -e OUTCOMES_PATH=/out/feature_oracle.json click-task-env:faulty-a-already-passing bash -c git apply /solution/solution.patch && cp /tests/test_feature_*.py tests/ && python -m pytest -p outcomes_plugin --continue-on-collection-errors -p no:cacheprovider -q tests/test_feature_*.py
+..........                                                               [100%]
+10 passed in 0.55s
+$ docker run --rm -w /app -v D:\.A_Desktop_2026\WispherFlow_Submission\factory\assets:/factory:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\tests:/tests:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\solution:/solution:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\.work\package\_faulty\a-already-passing:/out -e PYTHONPATH=/factory -e OUTCOMES_PATH=/out/feature_nop.json click-task-env:faulty-a-already-passing bash -c cp /tests/test_feature_*.py tests/ && python -m pytest -p outcomes_plugin --continue-on-collection-errors -p no:cacheprovider -q tests/test_feature_*.py
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+__________________________ test_attribute_and_default __________________________
+
+    def test_attribute_and_default():
+>       assert click.Choice(["a"], allow_prefix=True).allow_prefix is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:22: TypeError
+_____________________ test_unique_prefix_returns_original ______________________
+
+    def test_unique_prefix_returns_original():
+>       cli = make(["start", "stop", "stage"], allow_prefix=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_allow_prefix.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+choices = ['start', 'stop', 'stage'], kw = {'allow_prefix': True}
+
+    def make(choices, **kw):
+        @click.command()
+>       @click.argument("x", type=click.Choice(choices, **kw))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:10: TypeError
+_________________________ test_exact_wins_over_prefix __________________________
+
+    def test_exact_wins_over_prefix():
+>       cli = make(["start", "starting"], allow_prefix=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_allow_prefix.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+choices = ['start', 'starting'], kw = {'allow_prefix': True}
+
+    def make(choices, **kw):
+        @click.command()
+>       @click.argument("x", type=click.Choice(choices, **kw))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:10: TypeError
+_________________________ test_ambiguous_message_exact _________________________
+
+    def test_ambiguous_message_exact():
+>       c = click.Choice(["stage", "start", "stop"], allow_prefix=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:40: TypeError
+___________________________ test_no_match_and_empty ____________________________
+
+    def test_no_match_and_empty():
+>       c = click.Choice(["a", "ab"], allow_prefix=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:50: TypeError
+________ test_case_insensitive_prefix_and_ambiguity_uses_original_input ________
+
+    def test_case_insensitive_prefix_and_ambiguity_uses_original_input():
+>       c = click.Choice(["Alpha", "Beta", "Alps"], case_sensitive=False, allow_prefix=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:63: TypeError
+__________________________ test_case_sensitive_prefix __________________________
+
+    def test_case_sensitive_prefix():
+>       c = click.Choice(["Alpha"], allow_prefix=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:71: TypeError
+_______________________________ test_enum_prefix _______________________________
+
+    def test_enum_prefix():
+        class Color(enum.Enum):
+            RED = 1
+            REST = 2
+            BLUE = 3
+    
+>       c = click.Choice(Color, allow_prefix=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:84: TypeError
+__________________________ test_token_normalize_func ___________________________
+
+    def test_token_normalize_func():
+        @click.command(context_settings={"token_normalize_func": str.lower})
+>       @click.argument("x", type=click.Choice(["Alpha", "Beta"], allow_prefix=True))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:93: TypeError
+___________________________ test_option_with_default ___________________________
+
+    def test_option_with_default():
+        @click.command()
+        @click.option(
+>           "--m", type=click.Choice(["json", "yaml"], allow_prefix=True), default="yaml"
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:104: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_choice_allow_prefix.py::test_attribute_and_default
+FAILED tests/test_feature_choice_allow_prefix.py::test_unique_prefix_returns_original
+FAILED tests/test_feature_choice_allow_prefix.py::test_exact_wins_over_prefix
+FAILED tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact
+FAILED tests/test_feature_choice_allow_prefix.py::test_no_match_and_empty - T...
+FAILED tests/test_feature_choice_allow_prefix.py::test_case_insensitive_prefix_and_ambiguity_uses_original_input
+FAILED tests/test_feature_choice_allow_prefix.py::test_case_sensitive_prefix
+FAILED tests/test_feature_choice_allow_prefix.py::test_enum_prefix - TypeErro...
+FAILED tests/test_feature_choice_allow_prefix.py::test_token_normalize_func
+FAILED tests/test_feature_choice_allow_prefix.py::test_option_with_default - ...
+10 failed in 0.97s
+packaged D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing: 10 F2P, 2434 P2P, pruned 3
+$ docker build -q -t click-task-env:faulty-a-already-passing D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\environment
+sha256:37b8317c7daab117a9d364b2d15eb0fe51c7a252fdd7b149e8928793a1ca3c33
+$ docker run --rm -w /app -v D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\tests:/tests:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\solution:/solution:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\reports\_faulty\a-already-passing\logs\nop_verifier:/logs/verifier click-task-env:faulty-a-already-passing bash -c bash /tests/test.sh
+reward=0.0 {"p2p_total": 2434, "p2p_bad": 0, "f2p_total": 10, "f2p_passed": 0, "f2p_failed": ["tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_exact", "tests/test_feature_choice_allow_prefix.py::test_attribute_and_default", "tests/test_feature_choice_allow_prefix.py::test_case_insensitive_prefix_and_ambiguity_uses_original_input", "tests/test_feature_choice_allow_prefix.py::test_case_sensitive_prefix", "tests/test_feature_choice_allow_prefix.py::test_enum_prefix", "tests/test_feature_choice_allow_prefix.py::test_exact_wins_over_prefix", "tests/test_feature_choice_allow_prefix.py::test_no_match_and_empty", "tests/test_feature_choice_allow_prefix.py::test_option_with_default", "tests/test_feature_choice_allow_prefix.py::test_token_normalize_func", "tests/test_feature_choice_allow_prefix.py::test_unique_prefix_returns_original"]}
+$ docker run --rm -w /app -v D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\tests:/tests:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\solution:/solution:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\reports\_faulty\a-already-passing\logs\oracle_verifier:/logs/verifier click-task-env:faulty-a-already-passing bash -c bash /solution/solve.sh && bash /tests/test.sh
+reward=1.0 {"p2p_total": 2434, "p2p_bad": 0, "f2p_total": 10, "f2p_passed": 10, "f2p_failed": []}
+$ git rev-parse HEAD
+$ git rev-parse HEAD
+$ docker run --rm -w /app -v D:\.A_Desktop_2026\WispherFlow_Submission\factory\assets:/factory:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\reports\_faulty\a-already-passing\mutation\mutants:/mut:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\tests:/tests:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\tasks\_faulty\a-already-passing\solution:/solution:ro -v D:\.A_Desktop_2026\WispherFlow_Submission\reports\_faulty\a-already-passing\mutation:/out click-task-env:faulty-a-already-passing bash -c git apply /solution/solution.patch && cp /tests/test_feature_*.py tests/ && python /factory/mutation_runner.py
+m001 SURVIVED src/click/types.py:376 stmt AnnAssign -> pass
+m002 KILLED   src/click/types.py:381 bool True->False
+m003 KILLED   src/click/types.py:382 bool False->True
+m004 KILLED   src/click/types.py:386 stmt Assign -> pass
+m005 KILLED   src/click/types.py:481 boolop And->Or
+m006 KILLED   src/click/types.py:482 stmt Assign -> pass
+m007 KILLED   src/click/types.py:488 cmp Eq->NotEq
+m008 KILLED   src/click/types.py:488 int 1->2
+m009 KILLED   src/click/types.py:489 int 0->1
+m010 KILLED   src/click/types.py:489 int 0->1
+m011 KILLED   src/click/types.py:489 stmt Return -> pass
+m012 KILLED   src/click/types.py:491 cmp Gt->LtE
+m013 KILLED   src/click/types.py:491 int 1->2
+m014 KILLED   src/click/types.py:492 stmt Assign -> pass
+m015 KILLED   src/click/types.py:493 stmt Expr -> pass
+m016 KILLED   src/click/types.py:501 stmt Expr -> pass
+$ git fetch -q --depth 1 origin main
+$ git checkout -q --force FETCH_HEAD
+$ git rev-parse HEAD
+
+=== VALIDATION _faulty/a-already-passing ===
+  PASS  nop_reward_0
+  PASS  nop_all_f2p_fail
+  PASS  nop_all_p2p_pass
+  PASS  oracle_reward_1
+  PASS  f2p_at_least_6
+  PASS  mutation_kill_rate_ge_80
+  PASS  novelty
+  PASS  lint_clean
+  nop reward=0.0 oracle reward=1.0 kill_rate=0.938 (15/16) f2p=10

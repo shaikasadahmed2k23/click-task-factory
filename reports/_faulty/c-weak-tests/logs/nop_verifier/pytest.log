@@ -1,0 +1,341 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+collected 33474 items / 31000 deselected / 2474 selected
+
+tests/test_abort_interrupt.py ........                                   [  0%]
+tests/test_arguments.py ................................................ [  2%]
+....................................................................     [  5%]
+tests/test_basic.py .................................................... [  7%]
+.........................................................                [  9%]
+tests/test_chain.py ...............x                                     [ 10%]
+tests/test_command_decorators.py .........                               [ 10%]
+tests/test_commands.py ................................................. [ 12%]
+.......................................................                  [ 14%]
+tests/test_compat.py ................................................... [ 16%]
+........................................................................ [ 19%]
+....................................................                     [ 21%]
+tests/test_context.py ..............................                     [ 22%]
+tests/test_custom_classes.py ......                                      [ 23%]
+tests/test_defaults.py ..............................................    [ 25%]
+tests/test_deprecations.py ............................                  [ 26%]
+tests/test_exceptions/test_FileError.py .                                [ 26%]
+tests/test_feature_choice_allow_prefix.py FFFFFFFFFFFFFFF                [ 26%]
+tests/test_formatting.py .....................................           [ 28%]
+tests/test_imports.py .                                                  [ 28%]
+tests/test_info_dict.py ......................................           [ 29%]
+tests/test_normalization.py ...                                          [ 29%]
+tests/test_options.py .................................................. [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+..................................................                       [ 57%]
+tests/test_parser.py .......                                             [ 57%]
+tests/test_shell_completion.py ......................................... [ 59%]
+.................                                                        [ 59%]
+tests/test_stream_lifecycle.py ........................                  [ 60%]
+tests/test_termui.py ................................................... [ 62%]
+.....sssssssssssssssssssss..................ss.......................... [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+...............                                                          [ 72%]
+tests/test_testing.py .................................s...........      [ 74%]
+tests/test_types/test_Choice.py .                                        [ 74%]
+tests/test_types/test_File.py ..                                         [ 74%]
+tests/test_types/test_FloatRange.py ........                             [ 74%]
+tests/test_types/test_FuncParamType.py ..                                [ 74%]
+tests/test_types/test_IntRange.py ..............                         [ 75%]
+tests/test_types/test_ParamType.py ..                                    [ 75%]
+tests/test_types/test_Path.py .........                                  [ 75%]
+tests/test_types/test_convert_type.py ..............................     [ 76%]
+tests/test_utils/test_KeepOpenFile.py .                                  [ 76%]
+tests/test_utils/test_LazyFile.py .                                      [ 76%]
+tests/test_utils/test__detect_program_name.py ......                     [ 77%]
+tests/test_utils/test__expand_args.py .                                  [ 77%]
+tests/test_utils/test_confirm.py ..                                      [ 77%]
+tests/test_utils/test_echo.py ......                                     [ 77%]
+tests/test_utils/test_echo_via_pager.py ................................ [ 78%]
+.............................                                            [ 80%]
+tests/test_utils/test_format_filename.py .                               [ 80%]
+tests/test_utils/test_make_default_short_help.py ....................... [ 81%]
+.............                                                            [ 81%]
+tests/test_utils/test_open_file.py ...........                           [ 81%]
+tests/test_utils/test_prompt.py .........                                [ 82%]
+tests/test_utils/test_sentinel.py ..........                             [ 82%]
+tests/test_utils/test_style.py ......................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+
+=================================== FAILURES ===================================
+_______________ test_unique_prefix_accepted[choices0-sta-start] ________________
+
+choices = ['start', 'stop'], value = 'sta', expected = 'start'
+
+    @pytest.mark.parametrize(
+        "choices,value,expected",
+        [
+            (["start", "stop"], "sta", "start"),
+            (["start", "stop"], "sto", "stop"),
+            (["alpha", "beta", "gamma"], "g", "gamma"),
+            (["red", "green", "blue"], "bl", "blue"),
+            (["one", "two", "three"], "th", "three"),
+        ],
+    )
+    def test_unique_prefix_accepted(choices, value, expected):
+>       result = CliRunner().invoke(_cli(choices), [value])
+                                    ^^^^^^^^^^^^^
+
+tests/test_feature_choice_allow_prefix.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+choices = ['start', 'stop'], kw = {}
+
+    def _cli(choices, **kw):
+        @click.command()
+>       @click.argument("x", type=click.Choice(choices, allow_prefix=True, **kw))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:10: TypeError
+________________ test_unique_prefix_accepted[choices1-sto-stop] ________________
+
+choices = ['start', 'stop'], value = 'sto', expected = 'stop'
+
+    @pytest.mark.parametrize(
+        "choices,value,expected",
+        [
+            (["start", "stop"], "sta", "start"),
+            (["start", "stop"], "sto", "stop"),
+            (["alpha", "beta", "gamma"], "g", "gamma"),
+            (["red", "green", "blue"], "bl", "blue"),
+            (["one", "two", "three"], "th", "three"),
+        ],
+    )
+    def test_unique_prefix_accepted(choices, value, expected):
+>       result = CliRunner().invoke(_cli(choices), [value])
+                                    ^^^^^^^^^^^^^
+
+tests/test_feature_choice_allow_prefix.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+choices = ['start', 'stop'], kw = {}
+
+    def _cli(choices, **kw):
+        @click.command()
+>       @click.argument("x", type=click.Choice(choices, allow_prefix=True, **kw))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:10: TypeError
+________________ test_unique_prefix_accepted[choices2-g-gamma] _________________
+
+choices = ['alpha', 'beta', 'gamma'], value = 'g', expected = 'gamma'
+
+    @pytest.mark.parametrize(
+        "choices,value,expected",
+        [
+            (["start", "stop"], "sta", "start"),
+            (["start", "stop"], "sto", "stop"),
+            (["alpha", "beta", "gamma"], "g", "gamma"),
+            (["red", "green", "blue"], "bl", "blue"),
+            (["one", "two", "three"], "th", "three"),
+        ],
+    )
+    def test_unique_prefix_accepted(choices, value, expected):
+>       result = CliRunner().invoke(_cli(choices), [value])
+                                    ^^^^^^^^^^^^^
+
+tests/test_feature_choice_allow_prefix.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+choices = ['alpha', 'beta', 'gamma'], kw = {}
+
+    def _cli(choices, **kw):
+        @click.command()
+>       @click.argument("x", type=click.Choice(choices, allow_prefix=True, **kw))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:10: TypeError
+________________ test_unique_prefix_accepted[choices3-bl-blue] _________________
+
+choices = ['red', 'green', 'blue'], value = 'bl', expected = 'blue'
+
+    @pytest.mark.parametrize(
+        "choices,value,expected",
+        [
+            (["start", "stop"], "sta", "start"),
+            (["start", "stop"], "sto", "stop"),
+            (["alpha", "beta", "gamma"], "g", "gamma"),
+            (["red", "green", "blue"], "bl", "blue"),
+            (["one", "two", "three"], "th", "three"),
+        ],
+    )
+    def test_unique_prefix_accepted(choices, value, expected):
+>       result = CliRunner().invoke(_cli(choices), [value])
+                                    ^^^^^^^^^^^^^
+
+tests/test_feature_choice_allow_prefix.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+choices = ['red', 'green', 'blue'], kw = {}
+
+    def _cli(choices, **kw):
+        @click.command()
+>       @click.argument("x", type=click.Choice(choices, allow_prefix=True, **kw))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:10: TypeError
+________________ test_unique_prefix_accepted[choices4-th-three] ________________
+
+choices = ['one', 'two', 'three'], value = 'th', expected = 'three'
+
+    @pytest.mark.parametrize(
+        "choices,value,expected",
+        [
+            (["start", "stop"], "sta", "start"),
+            (["start", "stop"], "sto", "stop"),
+            (["alpha", "beta", "gamma"], "g", "gamma"),
+            (["red", "green", "blue"], "bl", "blue"),
+            (["one", "two", "three"], "th", "three"),
+        ],
+    )
+    def test_unique_prefix_accepted(choices, value, expected):
+>       result = CliRunner().invoke(_cli(choices), [value])
+                                    ^^^^^^^^^^^^^
+
+tests/test_feature_choice_allow_prefix.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+choices = ['one', 'two', 'three'], kw = {}
+
+    def _cli(choices, **kw):
+        @click.command()
+>       @click.argument("x", type=click.Choice(choices, allow_prefix=True, **kw))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:10: TypeError
+__________________________ test_attribute_and_default __________________________
+
+    def test_attribute_and_default():
+>       assert click.Choice(["a"]).allow_prefix is False
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Choice' object has no attribute 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:34: AttributeError
+_______________________ test_prefix_disabled_explicitly ________________________
+
+    def test_prefix_disabled_explicitly():
+>       t = click.Choice(["start", "stop"], allow_prefix=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:40: TypeError
+____________________________ test_exact_match_wins _____________________________
+
+    def test_exact_match_wins():
+>       t = click.Choice(["starting", "start"], allow_prefix=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:51: TypeError
+_______________________ test_ambiguous_message_and_order _______________________
+
+    def test_ambiguous_message_and_order():
+>       t = click.Choice(["start", "stage", "stop"], allow_prefix=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:57: TypeError
+____________________________ test_ambiguous_via_cli ____________________________
+
+    def test_ambiguous_via_cli():
+>       result = CliRunner().invoke(_cli(["stage", "start"]), ["st"])
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_allow_prefix.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+choices = ['stage', 'start'], kw = {}
+
+    def _cli(choices, **kw):
+        @click.command()
+>       @click.argument("x", type=click.Choice(choices, allow_prefix=True, **kw))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:10: TypeError
+________________________ test_no_match_and_empty_string ________________________
+
+    def test_no_match_and_empty_string():
+>       t = click.Choice(["start", "stop"], allow_prefix=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:73: TypeError
+______________ test_case_insensitive_and_ambiguous_original_value ______________
+
+    def test_case_insensitive_and_ambiguous_original_value():
+>       t = click.Choice(
+            ["Start", "Stage", "Other"], case_sensitive=False, allow_prefix=True
+        )
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:81: TypeError
+__________________________ test_case_sensitive_prefix __________________________
+
+    def test_case_sensitive_prefix():
+>       t = click.Choice(["Start", "other"], allow_prefix=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:91: TypeError
+________________________ test_enum_and_token_normalize _________________________
+
+    def test_enum_and_token_normalize():
+        class Color(enum.Enum):
+            RED = 1
+            GREEN = 2
+    
+>       t = click.Choice(Color, case_sensitive=False, allow_prefix=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:103: TypeError
+_________________________ test_to_info_dict_unchanged __________________________
+
+    def test_to_info_dict_unchanged():
+>       info = click.Choice(["a"], allow_prefix=True).to_info_dict()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'allow_prefix'
+
+tests/test_feature_choice_allow_prefix.py:114: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices0-sta-start]
+FAILED tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices1-sto-stop]
+FAILED tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices2-g-gamma]
+FAILED tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices3-bl-blue]
+FAILED tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices4-th-three]
+FAILED tests/test_feature_choice_allow_prefix.py::test_attribute_and_default
+FAILED tests/test_feature_choice_allow_prefix.py::test_prefix_disabled_explicitly
+FAILED tests/test_feature_choice_allow_prefix.py::test_exact_match_wins - Typ...
+FAILED tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_and_order
+FAILED tests/test_feature_choice_allow_prefix.py::test_ambiguous_via_cli - Ty...
+FAILED tests/test_feature_choice_allow_prefix.py::test_no_match_and_empty_string
+FAILED tests/test_feature_choice_allow_prefix.py::test_case_insensitive_and_ambiguous_original_value
+FAILED tests/test_feature_choice_allow_prefix.py::test_case_sensitive_prefix
+FAILED tests/test_feature_choice_allow_prefix.py::test_enum_and_token_normalize
+FAILED tests/test_feature_choice_allow_prefix.py::test_to_info_dict_unchanged
+== 15 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 22.82s ===

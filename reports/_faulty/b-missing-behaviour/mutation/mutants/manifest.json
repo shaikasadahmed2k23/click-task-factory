@@ -1,0 +1,98 @@
+[
+  {
+    "desc": "stmt AnnAssign -> pass",
+    "file": "src/click/types.py",
+    "id": "m001",
+    "line": 376
+  },
+  {
+    "desc": "bool True->False",
+    "file": "src/click/types.py",
+    "id": "m002",
+    "line": 381
+  },
+  {
+    "desc": "bool False->True",
+    "file": "src/click/types.py",
+    "id": "m003",
+    "line": 382
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m004",
+    "line": 386
+  },
+  {
+    "desc": "boolop And->Or",
+    "file": "src/click/types.py",
+    "id": "m005",
+    "line": 481
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m006",
+    "line": 482
+  },
+  {
+    "desc": "cmp Eq->NotEq",
+    "file": "src/click/types.py",
+    "id": "m007",
+    "line": 488
+  },
+  {
+    "desc": "int 1->2",
+    "file": "src/click/types.py",
+    "id": "m008",
+    "line": 488
+  },
+  {
+    "desc": "int 0->1",
+    "file": "src/click/types.py",
+    "id": "m009",
+    "line": 489
+  },
+  {
+    "desc": "int 0->1",
+    "file": "src/click/types.py",
+    "id": "m010",
+    "line": 489
+  },
+  {
+    "desc": "stmt Return -> pass",
+    "file": "src/click/types.py",
+    "id": "m011",
+    "line": 489
+  },
+  {
+    "desc": "cmp Gt->LtE",
+    "file": "src/click/types.py",
+    "id": "m012",
+    "line": 491
+  },
+  {
+    "desc": "int 1->2",
+    "file": "src/click/types.py",
+    "id": "m013",
+    "line": 491
+  },
+  {
+    "desc": "stmt Assign -> pass",
+    "file": "src/click/types.py",
+    "id": "m014",
+    "line": 492
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/types.py",
+    "id": "m015",
+    "line": 493
+  },
+  {
+    "desc": "stmt Expr -> pass",
+    "file": "src/click/types.py",
+    "id": "m016",
+    "line": 501
+  }
+]

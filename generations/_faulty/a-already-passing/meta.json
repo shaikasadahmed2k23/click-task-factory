@@ -1,0 +1,18 @@
+{
+  "attempts": 1,
+  "attempts_so_far": 1,
+  "backend": "claude-code",
+  "category": "type_behaviour_change",
+  "cost_usd": 0,
+  "generator": "seeded draft (generations/_faulty)",
+  "identifiers": [
+    "allow_prefix"
+  ],
+  "models_used": [],
+  "num_turns": 0,
+  "slug": "choice_allow_prefix",
+  "task_id": "faulty-a-already-passing",
+  "title": "Choice allow_prefix (unique-prefix matching)",
+  "total_cost_usd": 0,
+  "total_turns": 0
+}

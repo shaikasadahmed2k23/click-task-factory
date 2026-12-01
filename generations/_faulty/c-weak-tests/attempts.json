@@ -1,0 +1,59 @@
+{
+  "attempts": 2,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "backend": "claude-code",
+      "checks": {
+        "f2p_at_least_6": true,
+        "lint_clean": true,
+        "mutation_kill_rate_ge_80": false,
+        "nop_all_f2p_fail": true,
+        "nop_all_p2p_pass": true,
+        "nop_reward_0": true,
+        "novelty": true,
+        "oracle_reward_1": true
+      },
+      "cost_usd": 0,
+      "f2p_count": 8,
+      "failure_reasons": [
+        "mutation_kill_rate_ge_80"
+      ],
+      "feedback": "Failed checks: mutation_kill_rate_ge_80\n\n- nop: reward=0.0 f2p_passing=0/8 p2p_bad=0\n- oracle: reward=1.0 f2p_passing=8/8 p2p_bad=0\n- mutation: killed 6/16 (target >= 80%). SURVIVING mutants (a test must fail for each of these; lines are in the solved tree, `file:line`):\n    * src/click/types.py:376  stmt AnnAssign -> pass\n    * src/click/types.py:381  bool True->False\n    * src/click/types.py:382  bool False->True\n    * src/click/types.py:481  boolop And->Or\n    * src/click/types.py:489  int 0->1\n    * src/click/types.py:491  cmp Gt->LtE\n    * src/click/types.py:491  int 1->2\n    * src/click/types.py:492  stmt Assign -> pass\n    * src/click/types.py:493  stmt Expr -> pass\n    * src/click/types.py:501  stmt Expr -> pass",
+      "kill_rate": 0.375,
+      "models_used": [],
+      "num_turns": 0,
+      "ok": false,
+      "repair": false
+    },
+    {
+      "attempt": 2,
+      "backend": "claude-code",
+      "checks": {
+        "f2p_at_least_6": true,
+        "lint_clean": true,
+        "mutation_kill_rate_ge_80": true,
+        "nop_all_f2p_fail": true,
+        "nop_all_p2p_pass": true,
+        "nop_reward_0": true,
+        "novelty": true,
+        "oracle_reward_1": true
+      },
+      "cost_usd": 0.1988259,
+      "f2p_count": 15,
+      "failure_reasons": [],
+      "kill_rate": 0.938,
+      "models_used": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "num_turns": 8,
+      "ok": true,
+      "repair": true
+    }
+  ],
+  "final_ok": true,
+  "task_id": "_faulty/c-weak-tests",
+  "total_cost_usd": 0.1988,
+  "total_turns": 8
+}

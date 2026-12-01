@@ -9,7 +9,7 @@ FACTORY_MOUNT = "/factory"
 
 
 def task_image_tag(task_id: str) -> str:
-    return f"click-task-env:{task_id}"
+    return "click-task-env:" + task_id.replace("/", "-").lstrip("_")
 
 
 def build_task_image(task_dir: Path, task_id: str) -> str:

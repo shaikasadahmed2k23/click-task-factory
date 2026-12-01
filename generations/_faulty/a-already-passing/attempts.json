@@ -1,0 +1,31 @@
+{
+  "attempts": 1,
+  "attempts_detail": [
+    {
+      "attempt": 1,
+      "backend": "claude-code",
+      "checks": {
+        "f2p_at_least_6": true,
+        "lint_clean": true,
+        "mutation_kill_rate_ge_80": true,
+        "nop_all_f2p_fail": true,
+        "nop_all_p2p_pass": true,
+        "nop_reward_0": true,
+        "novelty": true,
+        "oracle_reward_1": true
+      },
+      "cost_usd": 0,
+      "f2p_count": 10,
+      "failure_reasons": [],
+      "kill_rate": 0.938,
+      "models_used": [],
+      "num_turns": 0,
+      "ok": true,
+      "repair": false
+    }
+  ],
+  "final_ok": true,
+  "task_id": "_faulty/a-already-passing",
+  "total_cost_usd": 0,
+  "total_turns": 0
+}

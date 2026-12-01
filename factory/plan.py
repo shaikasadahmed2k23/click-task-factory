@@ -71,7 +71,17 @@ def all_task_ids() -> list:
     return [p["task_id"] for p in load_plan()]
 
 
+def safe_id(task_id: str) -> str:
+    """Id usable in docker tags / task names: `_faulty/x` -> `faulty-x`."""
+    return task_id.replace("/", "-").lstrip("_")
+
+
 def get_task(task_id: str) -> TaskSpec:
+    if task_id.startswith("_faulty/"):   # failure-case drafts reuse the spec of a real task
+        base = json.loads((config.GEN_DIR / task_id / "faulty.json").read_text(encoding="utf-8"))["base_task"]
+        real = get_task(base)
+        return TaskSpec(id=safe_id(task_id), slug=real.slug, category=real.category, title=real.title,
+                        spec=real.spec, anchors=real.anchors, identifiers=real.identifiers)
     for p in load_plan():
         if p["task_id"] == task_id:
             return TaskSpec(id=p["task_id"], slug=p["slug"], category=p["category"], title=p["title"],

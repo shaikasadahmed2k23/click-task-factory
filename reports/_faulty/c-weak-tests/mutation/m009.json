@@ -1,0 +1,14 @@
+{
+ "tests/test_feature_choice_allow_prefix.py::test_ambiguous_message_and_order": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_ambiguous_via_cli": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_attribute_and_default": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_case_insensitive_and_ambiguous_original_value": "failed",
+ "tests/test_feature_choice_allow_prefix.py::test_exact_match_wins": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_no_match_and_empty_string": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_prefix_disabled_explicitly": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices0-sta-start]": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices1-sto-stop]": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices2-g-gamma]": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices3-bl-blue]": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices4-th-three]": "passed"
+}

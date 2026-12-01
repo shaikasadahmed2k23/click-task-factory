@@ -1,0 +1,8 @@
+{
+ "tests/test_feature_choice_allow_prefix.py::test_attribute_and_default": "failed",
+ "tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices0-sta-start]": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices1-sto-stop]": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices2-g-gamma]": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices3-bl-blue]": "passed",
+ "tests/test_feature_choice_allow_prefix.py::test_unique_prefix_accepted[choices4-th-three]": "passed"
+}
