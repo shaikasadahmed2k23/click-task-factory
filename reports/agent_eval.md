@@ -1,7 +1,7 @@
 # AI agent evaluation: not run (no usable credentials)
 
 **Status: skipped.** Harbor 0.25.0 ships many built-in agents (`harbor agent list`: claude-code, codex,
-gemini-cli, goose, aider, openhands, terminus-style agents, ...). The nop/oracle checks are the ones the task
+gemini-cli, goose, aider, ...). The nop/oracle checks are the ones the task
 validity depends on, and those pass for all 5 tasks. An agent evaluation was attempted but could not run.
 
 | task | agent | model | reward | time | notes |
